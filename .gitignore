@@ -1,0 +1,23 @@
+# secrets and env
+.env
+.env.*
+!.env.example
+
+# app
+node_modules/
+.next/
+out/
+dist/
+.vercel/
+*.tsbuildinfo
+
+# OS / editor
+.DS_Store
+Thumbs.db
+*.log
+.idea/
+
+# keep project rules, ignore other Cursor junk
+.cursor/*
+!.cursor/rules/
+!.cursor/rules/**
