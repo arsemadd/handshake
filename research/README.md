@@ -1,13 +1,12 @@
 # Research
 
-This sprint has **no real interviews**. Files here are practice: simulated notes, and real competitor teardowns (websites and trials, not people).
+This sprint has **no real interviews**. I play customers. Competitor websites are real and allowed.
 
-| File | When |
+| File | What it is |
 |---|---|
-| `interview-guide.md` | Day 4 |
-| `interview-tracker.md` | Day 4 |
-| `competitor-matrix.md` | Day 3 |
-| `recruitment-list.md` | Weekend pre-work + Day 2 |
-| `interviews/` | Days 5–6 |
-
-Do not store confidential contracts or financial documents here.
+| `ProblemStatement-scopeflow-2026-11-30.md` | Problem draft (not a slogan) |
+| `problem-and-assumptions.md` | Hypothesis + A01–A17 |
+| `screening-tracker.md` | Simulated cast + screen rules |
+| `interview-guide.md` | Mom Test script + survey (weak) |
+| `evidence/` | Findings. Empty until Day 2 |
+| `recruitment-list.md` | Older stub — use the screening tracker |

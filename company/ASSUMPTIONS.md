@@ -1,6 +1,8 @@
 # Assumptions register
 
-Mark each as `untested`, `supported`, `contradicted`, or `replaced`.
+**Living list:** `research/problem-and-assumptions.md` (updated Day 1 from the PM’s draft).
+
+Mark each as `untested`, `simulated-only`, `supported`, `contradicted`, or `replaced`.
 
 | ID | Assumption | Type | Segment | How we will test it | Status | Evidence link |
 |---|---|---|---|---|---|---|

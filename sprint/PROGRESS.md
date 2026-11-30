@@ -7,7 +7,7 @@ Working calendar: `sprint/CALENDAR.md` (not the long original plan).
 | Day | Date | Status | Main outcome | Artifact | Next action |
 |---|---|---|---|---|---|
 | 0 | 2026-11-28 | Done | Pre-boarding + calendar change | This repo | Wait for Monday. No real outreach |
-| 1 | 2026-11-30 | Not started | Join company + live empty app | | |
+| 1 | 2026-11-30 | In progress | Join company + live empty app | Charter v0, problem v1, Next.js in apps/web | Connect Vercel (root = apps/web); fill two blank skill scores; push |
 | 2 | 2026-12-01 | Not started | Simulated customers + sign in | | |
 | 3 | 2026-12-02 | Not started | Competitor look + clients/projects | | |
 | 4 | 2026-12-03 | Not started | Short PRD + baseline scope | | |

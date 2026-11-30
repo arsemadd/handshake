@@ -15,8 +15,8 @@ See `OPERATING_SYSTEM.md`. On Day 1, the PM adds: who they will go to for which 
 
 ## PM working agreements (fill Day 1)
 
-- Source of truth for product decisions:
-- Source of truth for work status:
-- Source of truth for code:
-- Source of truth for design:
-- How a verbal CEO request becomes (or does not become) scope:
+- Source of truth for product decisions: `company/DECISION_LOG.md` until a PRD exists, then the PRD + this log
+- Source of truth for work status: `backlog/` in this repo (Jira only if we actually open a Jira project)
+- Source of truth for code: GitHub `arsemadd/scopeflow`
+- Source of truth for design: Cursor for now; Figma when we draw the first real flows (not banned)
+- How a verbal CEO request becomes scope: PM writes the ask, checks it against the problem statement and non-goals, offers a smaller option, logs the decision, then it becomes a ticket. Chat is not scope.
