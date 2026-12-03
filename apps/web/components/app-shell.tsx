@@ -1,14 +1,13 @@
 import Link from "next/link"
 import { Building2, LogOut, Search } from "lucide-react"
 import { signOut } from "@/app/actions/auth"
-import { ShellNav } from "@/components/shell-nav"
-import type { LucideIcon } from "lucide-react"
+import { ShellNav, type NavIconName } from "@/components/shell-nav"
 
 type NavItem = {
   href: string
   label: string
   exact?: boolean
-  icon?: LucideIcon
+  icon?: NavIconName
 }
 
 type AppShellProps = {

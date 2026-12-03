@@ -2,18 +2,37 @@
 
 import Link from "next/link"
 import { usePathname } from "next/navigation"
-import type { LucideIcon } from "lucide-react"
+import {
+  BriefcaseBusiness,
+  Building2,
+  FolderKanban,
+  LayoutDashboard,
+  type LucideIcon,
+} from "lucide-react"
+
+export type NavIconName =
+  | "overview"
+  | "clients"
+  | "projects"
+  | "workspaces"
 
 type NavItem = {
   href: string
   label: string
   exact?: boolean
-  icon?: LucideIcon
+  icon?: NavIconName
 }
 
 type ShellNavProps = {
   items: NavItem[]
   variant: "sidebar" | "mobile"
+}
+
+const iconMap: Record<NavIconName, LucideIcon> = {
+  overview: LayoutDashboard,
+  clients: Building2,
+  projects: FolderKanban,
+  workspaces: BriefcaseBusiness,
 }
 
 const isActive = (pathname: string, href: string, exact?: boolean) => {
@@ -34,7 +53,7 @@ export const ShellNav = ({ items, variant }: ShellNavProps) => {
       >
         {items.map((item) => {
           const active = isActive(pathname, item.href, item.exact)
-          const Icon = item.icon
+          const Icon = item.icon ? iconMap[item.icon] : null
           return (
             <Link
               key={`${item.href}-${item.label}`}
@@ -59,7 +78,7 @@ export const ShellNav = ({ items, variant }: ShellNavProps) => {
     <nav className="mt-5 flex flex-col gap-0.5" aria-label="Workspace">
       {items.map((item) => {
         const active = isActive(pathname, item.href, item.exact)
-        const Icon = item.icon
+        const Icon = item.icon ? iconMap[item.icon] : null
         return (
           <Link
             key={`${item.href}-${item.label}`}
