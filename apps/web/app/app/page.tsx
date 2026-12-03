@@ -1,3 +1,4 @@
+import Link from "next/link"
 import { createClient } from "@/lib/supabase/server"
 import { signOut } from "@/app/actions/auth"
 import { WorkspaceForm } from "@/components/workspace-form"
@@ -63,7 +64,12 @@ const AppHomePage = async () => {
               key={row.org.id}
               className="rounded border border-zinc-200 px-4 py-3 text-sm"
             >
-              <span className="font-medium">{row.org.name}</span>
+              <Link
+                href={`/app/org/${row.org.id}`}
+                className="font-medium underline"
+              >
+                {row.org.name}
+              </Link>
               <span className="text-zinc-500"> · {row.role}</span>
             </li>
           ))}
@@ -89,7 +95,7 @@ const AppHomePage = async () => {
       ) : null}
 
       <p className="text-xs text-zinc-500">
-        Next: clients and projects. No invoices and no AI on this screen.
+        Open a workspace to manage clients and projects.
       </p>
     </main>
   )

@@ -43,7 +43,7 @@ This is **A01**. It is not known.
 | A08 | People copy data by hand between contract, tasks, invoice, accounting | Usability / Value | Supports a connected trail | Ask where each fact lives | simulated-only partial (S01 Excel→accountant; S02 forward to Tigist) |
 | A09 | The owner will pay for software if the trail is visible | Viability | No pay → no business | Ask what they already spend; not “would you buy?” | untested (conditions from S01; barrier from S02 Yonas; none from S03) |
 | A10 | A client will approve changes in a portal | Usability | Core workflow dies without them | Simulated client on Day 9–10 | untested |
-| A11 | Current tools leave this gap | Market | If HoneyBook already does it, we copy | Day 3 teardown | untested (teardown next) |
+| A11 | Current tools leave this gap | Market | If HoneyBook already does it, we copy | Day 3 teardown | simulated-only / weak — HB strong on formal path; informal chat→bill and Bonsai change-order still unverified; LeHisab is complement not competitor |
 | A12 | AI that reads scope is useful and safe enough | AI Quality | Week 3 only, after the manual flow | Eval set; human must approve | untested |
 
 ### Unknowns (good questions — keep asking these)

@@ -8,8 +8,8 @@ Working calendar: `sprint/CALENDAR.md` (not the long original plan).
 |---|---|---|---|---|---|
 | 0 | 2026-11-28 | Done | Pre-boarding + calendar change | This repo | Wait for Monday. No real outreach |
 | 1 | 2026-11-30 | Done | Join company + live hypothesis page | https://scopeflow-teal.vercel.app/ | Stop. Day 2: three simulated interviews |
-| 2 | 2026-12-03 | In progress | Simulated customers + sign in | Interviews done; auth code ready | Run SQL in Supabase; test signup locally; add Vercel env; then Day 3 |
-| 3 | 2026-12-03 | Not started | Competitor look (+ clients/projects build if time) | | Only after Day 2 is done |
+| 2 | 2026-12-03 | Done | Simulated customers + sign in | S01–S03; Bole digital workspace live | Day 3 competitors |
+| 3 | 2026-12-03 | In progress | Competitor look + clients/projects | matrix done; UI added | Run clients/projects SQL; test in Bole digital |
 | 4 | 2026-12-04 | Not started | Short PRD + baseline scope | | |
 | 5 | 2026-12-05 | Not started | CEO scope cut + version history | | |
 | 6 | 2026-12-06 | Not started | Price idea + week 1 polish | | |
