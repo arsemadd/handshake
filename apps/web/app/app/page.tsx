@@ -48,9 +48,9 @@ const AppHomePage = async () => {
         <div className="rounded border border-amber-300 bg-amber-50 px-4 py-3 text-sm text-amber-950">
           <p className="font-medium">Database error</p>
           <p className="mt-1">
-            If you see “infinite recursion”, run{" "}
-            <code>supabase/migrations/20261203_fix_rls_recursion.sql</code> in the
-            Supabase SQL Editor, then refresh.
+            If you see “permission denied”, run{" "}
+            <code>supabase/migrations/20261203_grant_table_access.sql</code> in the
+            Supabase SQL Editor, then refresh. Do not create the same workspace twice.
           </p>
           <p className="mt-1 text-amber-800">{error.message}</p>
         </div>

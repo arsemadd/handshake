@@ -12,9 +12,14 @@ export const WorkspaceForm = () => {
     setError(null)
     setPending(true)
     const formData = new FormData(event.currentTarget)
-    const result = await createWorkspace(formData)
-    if (result?.error) {
-      setError(result.error)
+    try {
+      const result = await createWorkspace(formData)
+      if (result?.error) {
+        setError(result.error)
+        setPending(false)
+      }
+    } catch {
+      // redirect() from the server action throws; navigation continues
       setPending(false)
     }
   }
