@@ -24,64 +24,71 @@ const ClientsPage = async ({ params }: PageProps) => {
     .order("created_at", { ascending: false })
 
   return (
-    <div className="mx-auto flex w-full max-w-5xl flex-col gap-8">
+    <div className="mx-auto flex w-full max-w-6xl flex-col gap-6">
       <PageHeader
-        eyebrow="Directory"
         title="Clients"
-        description="People and companies you work with."
+        description="Companies and people you deliver for."
       />
 
       {error ? (
         <Alert tone="warn" title="Clients unavailable">
-          {error.message}. Run{" "}
-          <code className="font-semibold">20261203_clients_projects.sql</code> if
-          tables are missing.
+          {error.message}
         </Alert>
       ) : null}
 
-      <div className="grid gap-6 lg:grid-cols-[minmax(0,20rem)_1fr]">
-        <section className="sf-card h-fit px-5 py-5">
-          <h2 className="text-base font-extrabold text-sf-text">New client</h2>
-          <p className="mt-1 mb-4 text-sm text-sf-text-muted">Name is enough.</p>
+      <div className="grid gap-5 xl:grid-cols-[minmax(0,18.5rem)_1fr]">
+        <section className="sf-card h-fit px-4 py-4">
+          <h2 className="text-[14px] font-semibold text-sf-text">New client</h2>
+          <p className="mt-1 mb-4 text-[12.5px] text-sf-text-muted">
+            Name is enough to start.
+          </p>
           <ClientForm organizationId={orgId} />
         </section>
 
-        <section className="flex flex-col gap-3">
-          <h2 className="text-sm font-bold tracking-wide text-sf-text-muted uppercase">
-            List
-          </h2>
+        <section>
           {(clients || []).length === 0 ? (
             <EmptyState
               title="No clients"
               description="Add one when you are ready."
             />
           ) : (
-            <div className="overflow-hidden rounded-[8px] border-[1.5px] border-sf-border">
-              <table className="w-full border-collapse text-left text-sm">
-                <thead className="bg-sf-surface">
-                  <tr>
-                    <th className="border-b-[1.5px] border-sf-border px-4 py-3 font-bold text-sf-text">
+            <div className="sf-table-wrap">
+              <div className="flex items-center justify-between border-b border-sf-border px-4 py-3">
+                <p className="text-[13px] font-medium text-sf-text-muted">
+                  Sorted by newest
+                </p>
+                <span className="text-[12.5px] text-sf-text-soft">
+                  {(clients || []).length} total
+                </span>
+              </div>
+              <table className="w-full border-collapse text-left">
+                <thead>
+                  <tr className="bg-sf-canvas/70">
+                    <th className="px-4 py-2.5 text-[12px] font-medium text-sf-text-muted">
                       Name
                     </th>
-                    <th className="border-b-[1.5px] border-sf-border px-4 py-3 font-bold text-sf-text">
+                    <th className="px-4 py-2.5 text-[12px] font-medium text-sf-text-muted">
                       Contact
                     </th>
-                    <th className="hidden border-b-[1.5px] border-sf-border px-4 py-3 font-bold text-sf-text sm:table-cell">
+                    <th className="hidden px-4 py-2.5 text-[12px] font-medium text-sf-text-muted sm:table-cell">
                       Notes
                     </th>
                   </tr>
                 </thead>
                 <tbody>
                   {(clients || []).map((client) => (
-                    <tr key={client.id} className="align-top">
-                      <td className="border-b border-sf-border-soft px-4 py-3 font-bold text-sf-text">
+                    <tr
+                      key={client.id}
+                      className="border-t border-sf-border transition-colors duration-150 hover:bg-sf-canvas/60"
+                    >
+                      <td className="px-4 py-3 text-[14px] font-medium text-sf-text">
                         {client.name}
                       </td>
-                      <td className="border-b border-sf-border-soft px-4 py-3 text-sf-text-muted">
+                      <td className="px-4 py-3 text-[13.5px] text-sf-text-muted">
                         {[client.email, client.phone].filter(Boolean).join(" · ") ||
                           "—"}
                       </td>
-                      <td className="hidden border-b border-sf-border-soft px-4 py-3 text-sf-text-muted sm:table-cell">
+                      <td className="hidden max-w-xs truncate px-4 py-3 text-[13.5px] text-sf-text-muted sm:table-cell">
                         {client.notes || "—"}
                       </td>
                     </tr>

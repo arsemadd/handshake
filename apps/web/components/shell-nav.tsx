@@ -2,11 +2,13 @@
 
 import Link from "next/link"
 import { usePathname } from "next/navigation"
+import type { LucideIcon } from "lucide-react"
 
 type NavItem = {
   href: string
   label: string
   exact?: boolean
+  icon?: LucideIcon
 }
 
 type ShellNavProps = {
@@ -27,11 +29,12 @@ export const ShellNav = ({ items, variant }: ShellNavProps) => {
   if (variant === "mobile") {
     return (
       <nav
-        className="flex gap-2 overflow-x-auto border-b border-sf-border-soft bg-sf-surface px-4 py-2 md:hidden"
+        className="flex gap-2 overflow-x-auto border-b border-sf-border bg-sf-surface px-4 py-2 md:hidden"
         aria-label="Mobile"
       >
         {items.map((item) => {
           const active = isActive(pathname, item.href, item.exact)
+          const Icon = item.icon
           return (
             <Link
               key={`${item.href}-${item.label}`}
@@ -43,6 +46,7 @@ export const ShellNav = ({ items, variant }: ShellNavProps) => {
               }
               aria-current={active ? "page" : undefined}
             >
+              {Icon ? <Icon size={14} strokeWidth={1.75} aria-hidden /> : null}
               {item.label}
             </Link>
           )
@@ -52,28 +56,22 @@ export const ShellNav = ({ items, variant }: ShellNavProps) => {
   }
 
   return (
-    <nav className="mt-8 flex flex-col gap-1" aria-label="Workspace">
+    <nav className="mt-5 flex flex-col gap-0.5" aria-label="Workspace">
       {items.map((item) => {
         const active = isActive(pathname, item.href, item.exact)
+        const Icon = item.icon
         return (
           <Link
             key={`${item.href}-${item.label}`}
             href={item.href}
             className={
               active
-                ? "rounded-[8px] border border-sf-blue px-3 py-2 text-sm font-bold text-white"
-                : "rounded-[8px] border border-transparent px-3 py-2 text-sm font-semibold text-[#c7d7f5] hover:border-sf-navy-edge hover:text-white"
-            }
-            style={
-              active
-                ? {
-                    background:
-                      "color-mix(in srgb, var(--sf-blue) 18%, transparent)",
-                  }
-                : undefined
+                ? "flex items-center gap-2.5 rounded-[10px] bg-sf-accent-soft px-2.5 py-2 text-[13.5px] font-semibold text-sf-accent transition-colors duration-150"
+                : "flex items-center gap-2.5 rounded-[10px] px-2.5 py-2 text-[13.5px] font-medium text-sf-text-muted transition-colors duration-150 hover:bg-sf-canvas hover:text-sf-text"
             }
             aria-current={active ? "page" : undefined}
           >
+            {Icon ? <Icon size={16} strokeWidth={1.75} aria-hidden /> : null}
             {item.label}
           </Link>
         )

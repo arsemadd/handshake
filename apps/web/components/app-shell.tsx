@@ -1,11 +1,14 @@
 import Link from "next/link"
+import { Building2, LogOut, Search } from "lucide-react"
 import { signOut } from "@/app/actions/auth"
 import { ShellNav } from "@/components/shell-nav"
+import type { LucideIcon } from "lucide-react"
 
 type NavItem = {
   href: string
   label: string
   exact?: boolean
+  icon?: LucideIcon
 }
 
 type AppShellProps = {
@@ -22,26 +25,49 @@ export const AppShell = ({
   children,
 }: AppShellProps) => {
   return (
-    <div className="flex min-h-full bg-sf-bg">
+    <div className="flex min-h-full bg-sf-canvas">
       <aside
-        className="sticky top-0 hidden h-screen w-60 shrink-0 flex-col border-r border-sf-navy-edge bg-sf-navy px-4 py-5 md:flex"
+        className="sticky top-0 hidden h-screen w-[240px] shrink-0 flex-col border-r border-sf-border bg-sf-surface px-3 py-4 md:flex"
         aria-label="Primary"
       >
         <Link
           href="/app"
-          className="px-2 text-lg font-extrabold tracking-tight text-white"
+          className="flex items-center gap-2.5 rounded-[10px] px-2 py-1.5 transition-colors duration-150 hover:bg-sf-canvas"
           aria-label="ScopeFlow home"
         >
-          ScopeFlow
+          <span className="flex h-7 w-7 items-center justify-center rounded-[8px] bg-sf-accent text-[12px] font-semibold text-white">
+            SF
+          </span>
+          <span className="truncate text-[14px] font-semibold text-sf-text">
+            ScopeFlow
+          </span>
         </Link>
-        <p className="mt-3 truncate px-2 text-xs font-semibold text-[#9eb6de]">
-          {orgName || "Workspaces"}
-        </p>
+
+        <div className="mt-4 flex items-center gap-2 rounded-[10px] border border-sf-border px-2.5 py-2 text-[12.5px] text-sf-text-muted">
+          <Building2 size={14} strokeWidth={1.75} aria-hidden />
+          <span className="truncate font-medium text-sf-text">
+            {orgName || "All workspaces"}
+          </span>
+        </div>
+
+        <div className="mt-3 flex items-center gap-2 rounded-[10px] border border-sf-border bg-sf-canvas px-2.5 py-2 text-[12.5px] text-sf-text-soft">
+          <Search size={14} strokeWidth={1.75} aria-hidden />
+          <span>Search</span>
+          <span className="ml-auto rounded border border-sf-border px-1.5 py-0.5 text-[10px]">
+            ⌘K
+          </span>
+        </div>
+
         <ShellNav items={navItems} variant="sidebar" />
-        <div className="mt-auto border-t border-sf-navy-edge pt-4">
-          <p className="truncate px-2 text-xs text-[#9eb6de]">{userEmail}</p>
-          <form action={signOut} className="mt-3 px-1">
-            <button type="submit" className="sf-btn sf-btn-ghost w-full text-xs">
+
+        <div className="mt-auto border-t border-sf-border pt-3">
+          <p className="truncate px-2 text-[12px] text-sf-text-soft">{userEmail}</p>
+          <form action={signOut} className="mt-2">
+            <button
+              type="submit"
+              className="sf-btn sf-btn-ghost w-full justify-start text-[12.5px]"
+            >
+              <LogOut size={14} strokeWidth={1.75} aria-hidden />
               Sign out
             </button>
           </form>
@@ -49,21 +75,21 @@ export const AppShell = ({
       </aside>
 
       <div className="flex min-w-0 flex-1 flex-col">
-        <header className="sticky top-0 z-10 flex h-14 items-center justify-between gap-3 border-b-[1.5px] border-sf-border bg-sf-bg px-4 md:px-8">
+        <header className="sticky top-0 z-10 flex h-12 items-center justify-between gap-3 border-b border-sf-border bg-sf-surface px-4 md:px-6">
           <div className="flex min-w-0 items-center gap-3">
             <Link
               href="/app"
-              className="font-extrabold text-sf-navy md:hidden"
+              className="text-[14px] font-semibold text-sf-text md:hidden"
               aria-label="ScopeFlow"
             >
               ScopeFlow
             </Link>
-            <p className="hidden truncate text-sm font-semibold text-sf-text-muted sm:block">
-              {orgName || "All workspaces"}
+            <p className="hidden truncate text-[13px] font-medium text-sf-text-muted sm:block">
+              {orgName || "Workspaces"}
             </p>
           </div>
           <div className="flex items-center gap-2">
-            <span className="hidden max-w-[14rem] truncate text-xs font-semibold text-sf-text-muted sm:inline">
+            <span className="hidden max-w-[14rem] truncate text-[12.5px] text-sf-text-soft sm:inline">
               {userEmail}
             </span>
             <form action={signOut} className="md:hidden">
@@ -75,7 +101,7 @@ export const AppShell = ({
         </header>
 
         <ShellNav items={navItems} variant="mobile" />
-        <div className="sf-page flex-1 px-4 py-6 md:px-8 md:py-8">{children}</div>
+        <div className="sf-page flex-1 px-4 py-5 md:px-6 md:py-6">{children}</div>
       </div>
     </div>
   )

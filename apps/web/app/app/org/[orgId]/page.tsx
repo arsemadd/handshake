@@ -1,5 +1,6 @@
 import Link from "next/link"
 import { notFound } from "next/navigation"
+import { Building2, FolderKanban } from "lucide-react"
 import { PageHeader } from "@/components/ui/page-header"
 import { requireOrgAccess } from "@/lib/org"
 
@@ -27,19 +28,21 @@ const OrgOverviewPage = async ({ params }: PageProps) => {
   ])
 
   return (
-    <div className="mx-auto flex w-full max-w-5xl flex-col gap-8">
+    <div className="mx-auto flex w-full max-w-6xl flex-col gap-6">
       <PageHeader
-        eyebrow="Overview"
         title={org.name}
-        description="Clients and projects in one place. Scope comes later."
+        description="Clients and projects in one quiet place."
       />
 
       <div className="grid gap-4 sm:grid-cols-2">
         <div className="sf-card px-5 py-5">
-          <p className="text-xs font-bold tracking-[0.12em] text-sf-text-muted uppercase">
-            Clients
+          <div className="flex items-center gap-2 text-sf-text-muted">
+            <Building2 size={16} strokeWidth={1.75} aria-hidden />
+            <p className="text-[12.5px] font-medium">Clients</p>
+          </div>
+          <p className="mt-3 text-[28px] font-semibold tracking-tight text-sf-text">
+            {clientCount ?? 0}
           </p>
-          <p className="mt-3 text-3xl font-extrabold text-sf-navy">{clientCount ?? 0}</p>
           <Link
             href={`/app/org/${orgId}/clients`}
             className="sf-btn sf-btn-primary mt-5"
@@ -48,10 +51,11 @@ const OrgOverviewPage = async ({ params }: PageProps) => {
           </Link>
         </div>
         <div className="sf-card px-5 py-5">
-          <p className="text-xs font-bold tracking-[0.12em] text-sf-text-muted uppercase">
-            Projects
-          </p>
-          <p className="mt-3 text-3xl font-extrabold text-sf-navy">
+          <div className="flex items-center gap-2 text-sf-text-muted">
+            <FolderKanban size={16} strokeWidth={1.75} aria-hidden />
+            <p className="text-[12.5px] font-medium">Projects</p>
+          </div>
+          <p className="mt-3 text-[28px] font-semibold tracking-tight text-sf-text">
             {projectCount ?? 0}
           </p>
           <Link

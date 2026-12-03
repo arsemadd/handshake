@@ -1,3 +1,4 @@
+import { BriefcaseBusiness } from "lucide-react"
 import { AppShell } from "@/components/app-shell"
 
 type WorkspaceShellProps = {
@@ -9,7 +10,14 @@ export const WorkspaceShell = ({ userEmail, children }: WorkspaceShellProps) => 
   return (
     <AppShell
       userEmail={userEmail}
-      navItems={[{ href: "/app", label: "Workspaces", exact: true }]}
+      navItems={[
+        {
+          href: "/app",
+          label: "Workspaces",
+          exact: true,
+          icon: BriefcaseBusiness,
+        },
+      ]}
     >
       {children}
     </AppShell>

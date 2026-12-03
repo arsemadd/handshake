@@ -1,4 +1,5 @@
 import Link from "next/link"
+import { ArrowUpRight, Plus } from "lucide-react"
 import { createClient } from "@/lib/supabase/server"
 import { WorkspaceForm } from "@/components/workspace-form"
 import { WorkspaceShell } from "@/components/workspace-shell"
@@ -32,38 +33,55 @@ const AppHomePage = async () => {
 
   return (
     <WorkspaceShell userEmail={user?.email}>
-      <div className="mx-auto flex w-full max-w-5xl flex-col gap-8">
+      <div className="mx-auto flex w-full max-w-6xl flex-col gap-6">
         <PageHeader
-          eyebrow="Account"
           title="Workspaces"
-          description="One agency. One quiet place for clients and projects."
+          description="Choose an agency workspace to manage clients and projects."
         />
 
         {error ? (
           <Alert tone="warn" title="Database">
-            Run the grant SQL if you see permission denied. Do not create the same
-            workspace twice.
+            Run the grant SQL if you see permission denied.
             <p className="mt-1">{error.message}</p>
           </Alert>
         ) : null}
 
         {hasWorkspace ? (
-          <section className="flex flex-col gap-3">
-            <h2 className="text-sm font-bold tracking-wide text-sf-text-muted uppercase">
-              Yours
-            </h2>
-            <ul className="grid gap-3 sm:grid-cols-2">
-              {workspaces.map((row) => (
-                <li key={row.org.id}>
+          <section className="sf-table-wrap">
+            <div className="flex items-center justify-between border-b border-sf-border px-4 py-3">
+              <p className="text-[13px] font-medium text-sf-text-muted">
+                {workspaces.length} workspace{workspaces.length === 1 ? "" : "s"}
+              </p>
+            </div>
+            <ul>
+              {workspaces.map((row, index) => (
+                <li
+                  key={row.org.id}
+                  className={
+                    index === workspaces.length - 1
+                      ? undefined
+                      : "border-b border-sf-border"
+                  }
+                >
                   <Link
                     href={`/app/org/${row.org.id}`}
-                    className="sf-card block px-5 py-4 transition-[background-color] hover:bg-sf-surface"
+                    className="flex items-center justify-between gap-3 px-4 py-3.5 transition-colors duration-150 hover:bg-sf-canvas"
                     aria-label={`Open ${row.org.name}`}
                   >
-                    <p className="text-base font-extrabold text-sf-text">
-                      {row.org.name}
-                    </p>
-                    <p className="mt-1 text-sm text-sf-text-muted">{row.role}</p>
+                    <div>
+                      <p className="text-[14.5px] font-semibold text-sf-text">
+                        {row.org.name}
+                      </p>
+                      <p className="mt-0.5 text-[12.5px] text-sf-text-muted">
+                        {row.role}
+                      </p>
+                    </div>
+                    <ArrowUpRight
+                      size={16}
+                      strokeWidth={1.75}
+                      className="text-sf-text-soft"
+                      aria-hidden
+                    />
                   </Link>
                 </li>
               ))}
@@ -76,13 +94,13 @@ const AppHomePage = async () => {
           />
         )}
 
-        <section className="sf-card max-w-lg px-5 py-5">
-          <h2 className="text-base font-extrabold text-sf-text">
-            {hasWorkspace ? "Add workspace" : "Create workspace"}
-          </h2>
-          <p className="mt-1 mb-4 text-sm text-sf-text-muted">
-            Name only. Keep it clear.
-          </p>
+        <section className="sf-card max-w-md px-5 py-5">
+          <div className="mb-4 flex items-center gap-2">
+            <Plus size={16} strokeWidth={1.75} className="text-sf-accent" aria-hidden />
+            <h2 className="text-[15px] font-semibold text-sf-text">
+              {hasWorkspace ? "Add workspace" : "Create workspace"}
+            </h2>
+          </div>
           <WorkspaceForm />
         </section>
       </div>

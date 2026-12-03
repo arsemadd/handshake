@@ -5,9 +5,9 @@ type EmptyStateProps = {
 
 export const EmptyState = ({ title, description }: EmptyStateProps) => {
   return (
-    <div className="sf-card-muted px-5 py-8 text-center">
-      <p className="text-sm font-bold text-sf-text">{title}</p>
-      <p className="mt-1 text-sm text-sf-text-muted">{description}</p>
+    <div className="sf-card px-5 py-10 text-center">
+      <p className="text-[14px] font-semibold text-sf-text">{title}</p>
+      <p className="mt-1 text-[13px] text-sf-text-muted">{description}</p>
     </div>
   )
 }

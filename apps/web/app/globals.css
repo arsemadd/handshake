@@ -1,127 +1,131 @@
 @import "tailwindcss";
 
 :root {
-  --sf-navy: #071428;
-  --sf-navy-mid: #0b1f3a;
-  --sf-navy-edge: #143056;
-  --sf-blue: #1d6fff;
-  --sf-blue-deep: #0f4fd1;
-  --sf-bg: #ffffff;
-  --sf-surface: #f5f8fc;
-  --sf-border: #1a2b45;
-  --sf-border-soft: #b8c5d9;
-  --sf-text: #071428;
-  --sf-text-muted: #3a4d6b;
-  --sf-danger: #9b1c1c;
-  --sf-danger-bg: #fef2f2;
-  --sf-warn-bg: #fffbeb;
-  --sf-warn-border: #b45309;
-  --sf-warn-text: #78350f;
-  --sf-radius: 8px;
-  --sf-pill: 9999px;
-  --background: var(--sf-bg);
+  --sf-canvas: #f7f8f6;
+  --sf-surface: #ffffff;
+  --sf-text: #19232e;
+  --sf-text-muted: #667085;
+  --sf-text-soft: #98a2b3;
+  --sf-accent: #5865d8;
+  --sf-accent-soft: #eef0fb;
+  --sf-accent-hover: #4553c7;
+  --sf-success: #247a62;
+  --sf-success-soft: #e8f5f0;
+  --sf-pending: #b7791f;
+  --sf-pending-soft: #fef6e7;
+  --sf-attention: #b54747;
+  --sf-attention-soft: #fdecec;
+  --sf-border: #e7e9ed;
+  --sf-border-strong: #d0d5dd;
+  --sf-radius: 12px;
+  --sf-radius-sm: 10px;
+  --sf-shadow-float: 0 8px 24px rgba(25, 35, 46, 0.08);
+  --background: var(--sf-canvas);
   --foreground: var(--sf-text);
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --color-sf-navy: var(--sf-navy);
-  --color-sf-navy-mid: var(--sf-navy-mid);
-  --color-sf-navy-edge: var(--sf-navy-edge);
-  --color-sf-blue: var(--sf-blue);
-  --color-sf-blue-deep: var(--sf-blue-deep);
-  --color-sf-bg: var(--sf-bg);
+  --color-sf-canvas: var(--sf-canvas);
   --color-sf-surface: var(--sf-surface);
-  --color-sf-border: var(--sf-border);
-  --color-sf-border-soft: var(--sf-border-soft);
   --color-sf-text: var(--sf-text);
   --color-sf-text-muted: var(--sf-text-muted);
-  --color-sf-danger: var(--sf-danger);
-  --color-sf-danger-bg: var(--sf-danger-bg);
-  --color-sf-warn-bg: var(--sf-warn-bg);
-  --color-sf-warn-border: var(--sf-warn-border);
-  --color-sf-warn-text: var(--sf-warn-text);
-  --font-sans: var(--font-nunito);
+  --color-sf-text-soft: var(--sf-text-soft);
+  --color-sf-accent: var(--sf-accent);
+  --color-sf-accent-soft: var(--sf-accent-soft);
+  --color-sf-accent-hover: var(--sf-accent-hover);
+  --color-sf-success: var(--sf-success);
+  --color-sf-success-soft: var(--sf-success-soft);
+  --color-sf-pending: var(--sf-pending);
+  --color-sf-pending-soft: var(--sf-pending-soft);
+  --color-sf-attention: var(--sf-attention);
+  --color-sf-attention-soft: var(--sf-attention-soft);
+  --color-sf-border: var(--sf-border);
+  --color-sf-border-strong: var(--sf-border-strong);
+  --font-sans: var(--font-geist-sans);
   --radius-sf: var(--sf-radius);
-  --radius-pill: var(--sf-pill);
+  --radius-sf-sm: var(--sf-radius-sm);
 }
 
 * {
-  border-color: var(--sf-border-soft);
+  border-color: var(--sf-border);
 }
 
 body {
-  background: var(--sf-bg);
+  background: var(--sf-canvas);
   color: var(--sf-text);
-  font-family: var(--font-nunito), ui-sans-serif, system-ui, sans-serif;
+  font-family: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  font-size: 14.5px;
+  line-height: 1.5;
 }
 
 ::selection {
-  background: color-mix(in srgb, var(--sf-blue) 28%, white);
-  color: var(--sf-navy);
+  background: var(--sf-accent-soft);
+  color: var(--sf-text);
 }
 
 .sf-card {
-  background:
-    linear-gradient(var(--sf-bg), var(--sf-bg)) padding-box,
-    linear-gradient(135deg, var(--sf-navy-mid), var(--sf-blue)) border-box;
-  border: 1px solid transparent;
-  border-radius: var(--sf-radius);
-}
-
-.sf-card-muted {
-  background:
-    linear-gradient(var(--sf-surface), var(--sf-surface)) padding-box,
-    linear-gradient(135deg, var(--sf-navy-edge), var(--sf-blue)) border-box;
-  border: 1px solid transparent;
-  border-radius: var(--sf-radius);
-}
-
-.sf-input {
-  width: 100%;
-  border: 1.5px solid var(--sf-border);
-  border-radius: var(--sf-radius);
-  background: var(--sf-bg);
-  color: var(--sf-text);
-  padding: 0.625rem 0.875rem;
-  font-size: 0.9375rem;
-  line-height: 1.4;
-  outline: none;
-  transition: border-color 140ms ease, background-color 140ms ease;
-}
-
-.sf-input:focus {
-  border-color: var(--sf-blue);
   background: var(--sf-surface);
+  border: 1px solid var(--sf-border);
+  border-radius: var(--sf-radius);
 }
 
-.sf-input::placeholder {
-  color: color-mix(in srgb, var(--sf-text-muted) 80%, white);
+.sf-panel {
+  background: var(--sf-surface);
+  border: 1px solid var(--sf-border);
+  border-radius: var(--sf-radius);
+  box-shadow: var(--sf-shadow-float);
 }
 
 .sf-label {
   display: flex;
   flex-direction: column;
   gap: 0.375rem;
-  font-size: 0.875rem;
-  font-weight: 600;
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--sf-text-muted);
+}
+
+.sf-input {
+  width: 100%;
+  border: 1px solid var(--sf-border);
+  border-radius: var(--sf-radius-sm);
+  background: var(--sf-surface);
   color: var(--sf-text);
+  padding: 0.55rem 0.75rem;
+  font-size: 14px;
+  line-height: 1.4;
+  outline: none;
+  transition: border-color 160ms ease, background-color 160ms ease;
+}
+
+.sf-input:hover {
+  border-color: var(--sf-border-strong);
+}
+
+.sf-input:focus {
+  border-color: var(--sf-accent);
+  background: var(--sf-surface);
+}
+
+.sf-input::placeholder {
+  color: var(--sf-text-soft);
 }
 
 .sf-btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 0.5rem;
-  border-radius: var(--sf-pill);
-  border: 1.5px solid transparent;
-  padding: 0.55rem 1.15rem;
-  font-size: 0.875rem;
-  font-weight: 700;
+  gap: 0.4rem;
+  border-radius: var(--sf-radius-sm);
+  border: 1px solid transparent;
+  padding: 0.5rem 0.9rem;
+  font-size: 13.5px;
+  font-weight: 600;
   line-height: 1.2;
-  transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease,
-    opacity 140ms ease;
+  transition: background-color 160ms ease, border-color 160ms ease, color 160ms ease,
+    opacity 160ms ease;
   cursor: pointer;
 }
 
@@ -131,45 +135,46 @@ body {
 }
 
 .sf-btn-primary {
-  background: var(--sf-blue);
+  background: var(--sf-accent);
   color: #ffffff;
-  border-color: var(--sf-blue-deep);
+  border-color: var(--sf-accent);
 }
 
 .sf-btn-primary:hover:not(:disabled) {
-  background: var(--sf-blue-deep);
+  background: var(--sf-accent-hover);
+  border-color: var(--sf-accent-hover);
 }
 
 .sf-btn-secondary {
-  background: transparent;
+  background: var(--sf-surface);
   color: var(--sf-text);
   border-color: var(--sf-border);
 }
 
 .sf-btn-secondary:hover:not(:disabled) {
-  background: var(--sf-surface);
-  border-color: var(--sf-navy-mid);
+  background: var(--sf-canvas);
+  border-color: var(--sf-border-strong);
 }
 
 .sf-btn-ghost {
   background: transparent;
-  color: #d7e4ff;
+  color: var(--sf-text-muted);
   border-color: transparent;
 }
 
 .sf-btn-ghost:hover:not(:disabled) {
-  background: color-mix(in srgb, white 8%, transparent);
-  color: #ffffff;
+  background: var(--sf-canvas);
+  color: var(--sf-text);
 }
 
 .sf-page {
-  animation: sf-page-in 180ms ease-out;
+  animation: sf-page-in 170ms ease-out;
 }
 
 @keyframes sf-page-in {
   from {
     opacity: 0;
-    transform: translateY(6px);
+    transform: translateY(4px);
   }
   to {
     opacity: 1;
@@ -177,8 +182,41 @@ body {
   }
 }
 
-.sf-duotone {
-  filter: grayscale(1) contrast(1.15) brightness(0.92);
-  background-color: var(--sf-navy);
-  background-blend-mode: luminosity;
+.sf-table-wrap {
+  overflow: hidden;
+  border: 1px solid var(--sf-border);
+  border-radius: var(--sf-radius);
+  background: var(--sf-surface);
+}
+
+.sf-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  border-radius: 9999px;
+  padding: 0.15rem 0.55rem;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.3;
+}
+
+.sf-badge-neutral {
+  background: var(--sf-canvas);
+  color: var(--sf-text-muted);
+  border: 1px solid var(--sf-border);
+}
+
+.sf-badge-success {
+  background: var(--sf-success-soft);
+  color: var(--sf-success);
+}
+
+.sf-badge-pending {
+  background: var(--sf-pending-soft);
+  color: var(--sf-pending);
+}
+
+.sf-badge-accent {
+  background: var(--sf-accent-soft);
+  color: var(--sf-accent);
 }
