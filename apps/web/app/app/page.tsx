@@ -46,10 +46,11 @@ const AppHomePage = async () => {
 
       {error ? (
         <div className="rounded border border-amber-300 bg-amber-50 px-4 py-3 text-sm text-amber-950">
-          <p className="font-medium">Database not ready yet</p>
+          <p className="font-medium">Database error</p>
           <p className="mt-1">
-            Run the SQL file <code>supabase/migrations/20261203_workspaces.sql</code> in
-            the Supabase SQL Editor, then refresh this page.
+            If you see “infinite recursion”, run{" "}
+            <code>supabase/migrations/20261203_fix_rls_recursion.sql</code> in the
+            Supabase SQL Editor, then refresh.
           </p>
           <p className="mt-1 text-amber-800">{error.message}</p>
         </div>
