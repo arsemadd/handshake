@@ -7,13 +7,13 @@ Working calendar: `sprint/CALENDAR.md` (not the long original plan).
 | Day | Date | Status | Main outcome | Artifact | Next action |
 |---|---|---|---|---|---|
 | 0 | 2026-11-28 | Done | Pre-boarding + calendar change | This repo | Wait for Monday. No real outreach |
-| 1 | 2026-11-30 | In progress | Join company + live empty app | Charter v0, problem v1, Next.js in apps/web | Connect Vercel (root = apps/web); fill two blank skill scores; push |
-| 2 | 2026-12-01 | Not started | Simulated customers + sign in | | |
-| 3 | 2026-12-02 | Not started | Competitor look + clients/projects | | |
-| 4 | 2026-12-03 | Not started | Short PRD + baseline scope | | |
-| 5 | 2026-12-04 | Not started | CEO scope cut + version history | | |
-| 6 | 2026-12-05 | Not started | Price idea + week 1 polish | | |
-| 7 | 2026-12-06 | Not started | Flex | | |
+| 1 | 2026-11-30 | Done | Join company + live hypothesis page | https://scopeflow-teal.vercel.app/ | Stop. Day 2: three simulated interviews |
+| 2 | 2026-12-03 | In progress | Simulated customers + sign in | Interviews done; auth code ready | Run SQL in Supabase; test signup locally; add Vercel env; then Day 3 |
+| 3 | 2026-12-03 | Not started | Competitor look (+ clients/projects build if time) | | Only after Day 2 is done |
+| 4 | 2026-12-04 | Not started | Short PRD + baseline scope | | |
+| 5 | 2026-12-05 | Not started | CEO scope cut + version history | | |
+| 6 | 2026-12-06 | Not started | Price idea + week 1 polish | | |
+| 7 | 2026-12-07 | Not started | Flex — absorbs Day 3 build if it slips | | |
 | 8 | | Not started | Change-request stories + build | | |
 | 9 | | Not started | Approval rules + build | | |
 | 10 | | Not started | Client view | | |
@@ -40,7 +40,8 @@ Working calendar: `sprint/CALENDAR.md` (not the long original plan).
 
 ## Carry-forward queue
 
-_Empty._
+- 1–2 Dec missed. Days 2 and 3 both run on Thu 3 Dec. Every day after shifts by one. Day 7 flex takes the slip.
+- If Day 3 is not done by 16:00 on 3 Dec, it is the first work on 4 Dec.
 
 ## Rules we agreed
 

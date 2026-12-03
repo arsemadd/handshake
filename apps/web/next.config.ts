@@ -1,9 +1,8 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  /* config options here */
-  cacheComponents: true,
-  partialPrefetching: true,
+  /* Auth pages need cookies/session — keep dynamic for the beta */
+  cacheComponents: false,
   turbopack: {
     rules: {
       "*.css": {

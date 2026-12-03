@@ -1,3 +1,5 @@
+import Link from "next/link"
+
 export default function Home() {
   return (
     <main className="mx-auto flex min-h-full max-w-2xl flex-col gap-8 px-6 py-16">
@@ -23,6 +25,20 @@ export default function Home() {
         <li>We do not move money or issue legal e-invoices.</li>
         <li>AI may draft. A person decides. AI does not set amounts.</li>
       </ul>
+      <div className="flex flex-wrap gap-3">
+        <Link
+          href="/signup"
+          className="rounded bg-zinc-900 px-4 py-2 text-sm font-medium text-white"
+        >
+          Create account
+        </Link>
+        <Link
+          href="/login"
+          className="rounded border border-zinc-300 px-4 py-2 text-sm font-medium"
+        >
+          Sign in
+        </Link>
+      </div>
     </main>
-  );
+  )
 }

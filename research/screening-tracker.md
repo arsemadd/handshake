@@ -9,9 +9,9 @@ Disqualify: no client projects, pure product company, “I would use anything,�
 
 | ID | Label | Segment | Role | Size (guess) | Billing | Why talk to them | Status | Session |
 |---|---|---|---|---|---|---|---|---|
-| S01 | SIMULATED — agency owner | Digital / marketing agency | Buyer + sometimes operator | ~8 | Mixed fixed + retainer | Money and “who buys software” | Booked Day 2 | |
-| S02 | SIMULATED — account / project lead | Same agency type | Daily operator | ~8 | Milestone | Scope changes, chasing approval | Booked Day 2 | |
-| S03 | SIMULATED — independent consultant | Consultant | Buyer + operator in one | 1 | Fixed price | Spreadsheet + WhatsApp path | Booked Day 2 | |
+| S01 | SIMULATED — Selam, Bole Digital | Digital / marketing agency | Buyer + sometimes operator | ~8 | Mixed fixed + retainer | Money and “who buys software” | Done 2026-12-03 | `evidence/simulated/S01-notes.md` |
+| S02 | SIMULATED — Dawit, Kuraz Tech | Software studio | Daily operator (not buyer) | ~14 | Milestone | Scope changes, chasing approval | Done 2026-12-03 | `evidence/simulated/S02-notes.md` |
+| S03 | SIMULATED — Hana, solo brand | Consultant | Buyer + operator in one | 1 | Fixed price | Spreadsheet + WhatsApp path | Done 2026-12-03 | `evidence/simulated/S03-notes.md` |
 | S04 | SIMULATED — finance / admin | Agency | Finance user | ~12 | Monthly invoices | Invoice vs paid vs overdue | Wait list | |
 | S05 | SIMULATED — client approver | Client of an agency | External approver | n/a | Pays invoices | Confusion, delay, “that wasn’t in scope” | Wait list | |
 | S06 | SIMULATED — software studio lead | Software services | Buyer | ~15 | Sprint / milestone | Compare to marketing agencies | Day 2 or 6 | |

@@ -33,17 +33,17 @@ This is **A01**. It is not known.
 
 | ID | Assumption | Risk type | Why it matters | How we test (this sprint) | Status |
 |---|---|---|---|---|---|
-| A01 | They lose money or time between agreement and payment | Value | If false, no product | Simulated last-project stories | untested |
-| A02 | Small digital/creative/software agencies, ~3–20 people, are the first segment | Strategy | Wrong beachhead wastes the build | Compare 3 simulated segments | untested |
-| A03 | It happens often enough to care | Value | Rare pain ≠ product | Ask “last time” and “how often” | untested |
-| A04 | The amount hurts relative to their size | Value | Tiny leaks may be ignored | Ask what it cost on a real job | untested |
-| A05 | Work is done that never gets invoiced | Value | Different from unpaid invoices | Walk last project: work vs invoice | untested |
-| A06 | Unpaid invoices are a different problem (client won’t pay a clear bill) | Value | Wrong problem → wrong product | Separate “unclear bill” vs “won’t pay” | untested |
-| A07 | The trail is split across tools, and that split causes the leak | Value | Maybe the cause is contracts or clients, not tools | Workflow reconstruction | untested |
-| A08 | People copy data by hand between contract, tasks, invoice, accounting | Usability / Value | Supports a connected trail | Ask where each fact lives | untested |
-| A09 | The owner will pay for software if the trail is visible | Viability | No pay → no business | Ask what they already spend; not “would you buy?” | untested |
+| A01 | They lose money or time between agreement and payment | Value | If false, no product | Simulated last-project stories | simulated-only (S01/S02/S03 each in different ways) |
+| A02 | Small digital/creative/software agencies, ~3–20 people, are the first segment | Strategy | Wrong beachhead wastes the build | Compare 3 simulated segments | simulated-only lean-in; solo consultants deprioritised |
+| A03 | It happens often enough to care | Value | Rare pain ≠ product | Ask “last time” and “how often” | simulated-only partial (S01 monthly; S03 short delays common) |
+| A04 | The amount hurts relative to their size | Value | Tiny leaks may be ignored | Ask what it cost on a real job | simulated-only partial (S01 Habesha; S02 delay; S03 savings/freelancer) |
+| A05 | Work is done that never gets invoiced | Value | Different from unpaid invoices | Walk last project: work vs invoice | simulated-only (S01 strong; S02 likely; S03 contradicted) |
+| A06 | Unpaid invoices are a different problem (client won’t pay a clear bill) | Value | Wrong problem → wrong product | Separate “unclear bill” vs “won’t pay” | simulated-only support (S03); keep out of P0 centre |
+| A07 | The trail is split across tools, and that split causes the leak | Value | Maybe the cause is contracts or clients, not tools | Workflow reconstruction | simulated-only partial (S01/S02); S03 split ≠ cause |
+| A08 | People copy data by hand between contract, tasks, invoice, accounting | Usability / Value | Supports a connected trail | Ask where each fact lives | simulated-only partial (S01 Excel→accountant; S02 forward to Tigist) |
+| A09 | The owner will pay for software if the trail is visible | Viability | No pay → no business | Ask what they already spend; not “would you buy?” | untested (conditions from S01; barrier from S02 Yonas; none from S03) |
 | A10 | A client will approve changes in a portal | Usability | Core workflow dies without them | Simulated client on Day 9–10 | untested |
-| A11 | Current tools leave this gap | Market | If HoneyBook already does it, we copy | Day 3 teardown | untested |
+| A11 | Current tools leave this gap | Market | If HoneyBook already does it, we copy | Day 3 teardown | untested (teardown next) |
 | A12 | AI that reads scope is useful and safe enough | AI Quality | Week 3 only, after the manual flow | Eval set; human must approve | untested |
 
 ### Unknowns (good questions — keep asking these)
