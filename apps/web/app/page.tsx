@@ -2,42 +2,49 @@ import Link from "next/link"
 
 export default function Home() {
   return (
-    <main className="mx-auto flex min-h-full max-w-2xl flex-col gap-8 px-6 py-16">
-      <p className="text-sm tracking-wide text-zinc-500 uppercase">
-        ScopeFlow · beta
-      </p>
-      <h1 className="text-3xl font-semibold tracking-tight">
-        A question we are testing, not a promise
-      </h1>
-      <p className="text-lg leading-8 text-zinc-700 dark:text-zinc-300">
-        Small agencies may struggle to keep a clear view of what they agreed to
-        deliver, what work changed or was completed, and what they should bill.
-        Billable work may go unrecorded. Invoices may be late or wrong. Teams
-        may spend extra time fixing mismatches.
-      </p>
-      <p className="text-sm leading-6 text-zinc-500">
-        This is a hypothesis. We have not proven it with real customers yet.
-        ScopeFlow is not a bank, not a tax tool, and not a replacement for
-        accounting software.
-      </p>
-      <ul className="text-sm leading-7 text-zinc-600 dark:text-zinc-400">
-        <li>We record agreed work, changes, delivery, invoices, and payments.</li>
-        <li>We do not move money or issue legal e-invoices.</li>
-        <li>AI may draft. A person decides. AI does not set amounts.</li>
-      </ul>
-      <div className="flex flex-wrap gap-3">
-        <Link
-          href="/signup"
-          className="rounded bg-zinc-900 px-4 py-2 text-sm font-medium text-white"
-        >
-          Create account
-        </Link>
-        <Link
-          href="/login"
-          className="rounded border border-zinc-300 px-4 py-2 text-sm font-medium"
-        >
-          Sign in
-        </Link>
+    <main className="relative min-h-full overflow-hidden bg-sf-navy text-white">
+      <div
+        className="sf-duotone pointer-events-none absolute inset-0 opacity-40"
+        style={{
+          backgroundImage:
+            "radial-gradient(circle at 15% 20%, #1d6fff 0%, transparent 35%), linear-gradient(160deg, #071428 0%, #0b1f3a 55%, #071428 100%)",
+        }}
+        aria-hidden
+      />
+      <div className="relative mx-auto flex min-h-full w-full max-w-5xl flex-col px-6 py-10 md:px-10">
+        <header className="flex items-center justify-between">
+          <p className="text-lg font-extrabold tracking-tight">ScopeFlow</p>
+          <Link href="/login" className="sf-btn sf-btn-ghost text-sm">
+            Sign in
+          </Link>
+        </header>
+
+        <section className="flex max-w-2xl flex-1 flex-col justify-center py-20">
+          <h1 className="text-4xl font-extrabold tracking-tight md:text-5xl">
+            Clear scope.
+            <br />
+            Quiet confidence.
+          </h1>
+          <p className="mt-5 max-w-lg text-base leading-7 text-[#c7d7f5]">
+            Keep agreed work, changes, and billing intent in one place. AI may draft.
+            People decide.
+          </p>
+          <div className="mt-8 flex flex-wrap gap-3">
+            <Link href="/signup" className="sf-btn sf-btn-primary">
+              Create account
+            </Link>
+            <Link
+              href="/login"
+              className="sf-btn border-[1.5px] border-[#9eb6de] text-[#e8efff]"
+            >
+              Sign in
+            </Link>
+          </div>
+        </section>
+
+        <footer className="border-t border-sf-navy-edge pt-6 text-xs text-[#9eb6de]">
+          Hypothesis in progress. Not a bank. Not tax software.
+        </footer>
       </div>
     </main>
   )

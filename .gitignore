@@ -3,6 +3,9 @@
 .env.*
 !.env.example
 
+# supabase cli junk
+supabase/.temp/
+
 # app
 node_modules/
 .next/

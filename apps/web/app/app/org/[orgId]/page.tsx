@@ -1,6 +1,6 @@
 import Link from "next/link"
 import { notFound } from "next/navigation"
-import { OrgNav } from "@/components/org-nav"
+import { PageHeader } from "@/components/ui/page-header"
 import { requireOrgAccess } from "@/lib/org"
 
 type PageProps = {
@@ -27,30 +27,42 @@ const OrgOverviewPage = async ({ params }: PageProps) => {
   ])
 
   return (
-    <main className="mx-auto flex min-h-full max-w-2xl flex-col gap-8 px-6 py-16">
-      <OrgNav orgId={orgId} orgName={org.name} />
-      <div className="flex flex-col gap-2 text-sm text-zinc-700">
-        <p>Clients: {clientCount ?? 0}</p>
-        <p>Projects: {projectCount ?? 0}</p>
+    <div className="mx-auto flex w-full max-w-5xl flex-col gap-8">
+      <PageHeader
+        eyebrow="Overview"
+        title={org.name}
+        description="Clients and projects in one place. Scope comes later."
+      />
+
+      <div className="grid gap-4 sm:grid-cols-2">
+        <div className="sf-card px-5 py-5">
+          <p className="text-xs font-bold tracking-[0.12em] text-sf-text-muted uppercase">
+            Clients
+          </p>
+          <p className="mt-3 text-3xl font-extrabold text-sf-navy">{clientCount ?? 0}</p>
+          <Link
+            href={`/app/org/${orgId}/clients`}
+            className="sf-btn sf-btn-primary mt-5"
+          >
+            Open clients
+          </Link>
+        </div>
+        <div className="sf-card px-5 py-5">
+          <p className="text-xs font-bold tracking-[0.12em] text-sf-text-muted uppercase">
+            Projects
+          </p>
+          <p className="mt-3 text-3xl font-extrabold text-sf-navy">
+            {projectCount ?? 0}
+          </p>
+          <Link
+            href={`/app/org/${orgId}/projects`}
+            className="sf-btn sf-btn-secondary mt-5"
+          >
+            Open projects
+          </Link>
+        </div>
       </div>
-      <div className="flex flex-wrap gap-3 text-sm">
-        <Link
-          href={`/app/org/${orgId}/clients`}
-          className="rounded bg-zinc-900 px-4 py-2 font-medium text-white"
-        >
-          Manage clients
-        </Link>
-        <Link
-          href={`/app/org/${orgId}/projects`}
-          className="rounded border border-zinc-300 px-4 py-2 font-medium"
-        >
-          Manage projects
-        </Link>
-      </div>
-      <p className="text-xs text-zinc-500">
-        Project may have no client yet (your rule). Scope comes on a later day.
-      </p>
-    </main>
+    </div>
   )
 }
 

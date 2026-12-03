@@ -28,54 +28,46 @@ export const ClientForm = ({ organizationId }: ClientFormProps) => {
   }
 
   return (
-    <form onSubmit={handleSubmit} className="flex max-w-md flex-col gap-3">
+    <form onSubmit={handleSubmit} className="flex flex-col gap-3">
       <input type="hidden" name="organization_id" value={organizationId} />
-      <label className="flex flex-col gap-1 text-sm">
-        <span>Name (required)</span>
+      <label className="sf-label">
+        Name
         <input
           name="name"
           required
           minLength={2}
-          className="rounded border border-zinc-300 px-3 py-2"
+          className="sf-input"
           aria-label="Client name"
         />
       </label>
-      <label className="flex flex-col gap-1 text-sm">
-        <span>Email</span>
+      <label className="sf-label">
+        Email
         <input
           name="email"
           type="email"
-          className="rounded border border-zinc-300 px-3 py-2"
+          className="sf-input"
           aria-label="Client email"
         />
       </label>
-      <label className="flex flex-col gap-1 text-sm">
-        <span>Phone</span>
-        <input
-          name="phone"
-          className="rounded border border-zinc-300 px-3 py-2"
-          aria-label="Client phone"
-        />
+      <label className="sf-label">
+        Phone
+        <input name="phone" className="sf-input" aria-label="Client phone" />
       </label>
-      <label className="flex flex-col gap-1 text-sm">
-        <span>Notes</span>
+      <label className="sf-label">
+        Notes
         <textarea
           name="notes"
           rows={2}
-          className="rounded border border-zinc-300 px-3 py-2"
+          className="sf-input"
           aria-label="Client notes"
         />
       </label>
       {error ? (
-        <p className="text-sm text-red-700" role="alert">
+        <p className="text-sm font-semibold text-sf-danger" role="alert">
           {error}
         </p>
       ) : null}
-      <button
-        type="submit"
-        disabled={pending}
-        className="rounded bg-zinc-900 px-4 py-2 text-sm font-medium text-white disabled:opacity-60"
-      >
+      <button type="submit" disabled={pending} className="sf-btn sf-btn-primary">
         {pending ? "Saving…" : "Add client"}
       </button>
     </form>

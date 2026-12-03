@@ -1,7 +1,10 @@
 import Link from "next/link"
 import { createClient } from "@/lib/supabase/server"
-import { signOut } from "@/app/actions/auth"
 import { WorkspaceForm } from "@/components/workspace-form"
+import { WorkspaceShell } from "@/components/workspace-shell"
+import { Alert } from "@/components/ui/alert"
+import { EmptyState } from "@/components/ui/empty-state"
+import { PageHeader } from "@/components/ui/page-header"
 
 type Org = {
   id: string
@@ -28,76 +31,62 @@ const AppHomePage = async () => {
   const hasWorkspace = workspaces.length > 0
 
   return (
-    <main className="mx-auto flex min-h-full max-w-2xl flex-col gap-8 px-6 py-16">
-      <div className="flex items-start justify-between gap-4">
-        <div>
-          <p className="text-sm tracking-wide text-zinc-500 uppercase">App</p>
-          <h1 className="mt-2 text-2xl font-semibold tracking-tight">Your workspaces</h1>
-          <p className="mt-2 text-sm text-zinc-600">Signed in as {user?.email}</p>
-        </div>
-        <form action={signOut}>
-          <button
-            type="submit"
-            className="rounded border border-zinc-300 px-3 py-1.5 text-sm"
-          >
-            Sign out
-          </button>
-        </form>
+    <WorkspaceShell userEmail={user?.email}>
+      <div className="mx-auto flex w-full max-w-5xl flex-col gap-8">
+        <PageHeader
+          eyebrow="Account"
+          title="Workspaces"
+          description="One agency. One quiet place for clients and projects."
+        />
+
+        {error ? (
+          <Alert tone="warn" title="Database">
+            Run the grant SQL if you see permission denied. Do not create the same
+            workspace twice.
+            <p className="mt-1">{error.message}</p>
+          </Alert>
+        ) : null}
+
+        {hasWorkspace ? (
+          <section className="flex flex-col gap-3">
+            <h2 className="text-sm font-bold tracking-wide text-sf-text-muted uppercase">
+              Yours
+            </h2>
+            <ul className="grid gap-3 sm:grid-cols-2">
+              {workspaces.map((row) => (
+                <li key={row.org.id}>
+                  <Link
+                    href={`/app/org/${row.org.id}`}
+                    className="sf-card block px-5 py-4 transition-[background-color] hover:bg-sf-surface"
+                    aria-label={`Open ${row.org.name}`}
+                  >
+                    <p className="text-base font-extrabold text-sf-text">
+                      {row.org.name}
+                    </p>
+                    <p className="mt-1 text-sm text-sf-text-muted">{row.role}</p>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </section>
+        ) : (
+          <EmptyState
+            title="No workspace yet"
+            description="Create your agency workspace. You become the owner."
+          />
+        )}
+
+        <section className="sf-card max-w-lg px-5 py-5">
+          <h2 className="text-base font-extrabold text-sf-text">
+            {hasWorkspace ? "Add workspace" : "Create workspace"}
+          </h2>
+          <p className="mt-1 mb-4 text-sm text-sf-text-muted">
+            Name only. Keep it clear.
+          </p>
+          <WorkspaceForm />
+        </section>
       </div>
-
-      {error ? (
-        <div className="rounded border border-amber-300 bg-amber-50 px-4 py-3 text-sm text-amber-950">
-          <p className="font-medium">Database error</p>
-          <p className="mt-1">
-            If you see “permission denied”, run{" "}
-            <code>supabase/migrations/20261203_grant_table_access.sql</code> in the
-            Supabase SQL Editor, then refresh. Do not create the same workspace twice.
-          </p>
-          <p className="mt-1 text-amber-800">{error.message}</p>
-        </div>
-      ) : null}
-
-      {hasWorkspace ? (
-        <ul className="flex flex-col gap-2">
-          {workspaces.map((row) => (
-            <li
-              key={row.org.id}
-              className="rounded border border-zinc-200 px-4 py-3 text-sm"
-            >
-              <Link
-                href={`/app/org/${row.org.id}`}
-                className="font-medium underline"
-              >
-                {row.org.name}
-              </Link>
-              <span className="text-zinc-500"> · {row.role}</span>
-            </li>
-          ))}
-        </ul>
-      ) : (
-        <div className="flex flex-col gap-4">
-          <p className="text-sm text-zinc-700">
-            No workspace yet. Create your agency workspace. Only an owner creates the
-            first one.
-          </p>
-          <WorkspaceForm />
-        </div>
-      )}
-
-      {hasWorkspace ? (
-        <div className="flex flex-col gap-3 border-t border-zinc-200 pt-6">
-          <h2 className="text-lg font-medium">Create another workspace</h2>
-          <p className="text-sm text-zinc-600">
-            Allowed: one person can belong to more than one agency.
-          </p>
-          <WorkspaceForm />
-        </div>
-      ) : null}
-
-      <p className="text-xs text-zinc-500">
-        Open a workspace to manage clients and projects.
-      </p>
-    </main>
+    </WorkspaceShell>
   )
 }
 

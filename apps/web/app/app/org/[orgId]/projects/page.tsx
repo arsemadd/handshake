@@ -1,6 +1,8 @@
 import { notFound } from "next/navigation"
-import { OrgNav } from "@/components/org-nav"
 import { ProjectForm } from "@/components/project-form"
+import { Alert } from "@/components/ui/alert"
+import { EmptyState } from "@/components/ui/empty-state"
+import { PageHeader } from "@/components/ui/page-header"
 import { requireOrgAccess } from "@/lib/org"
 
 type PageProps = {
@@ -31,53 +33,95 @@ const ProjectsPage = async ({ params }: PageProps) => {
   ])
 
   return (
-    <main className="mx-auto flex min-h-full max-w-2xl flex-col gap-8 px-6 py-16">
-      <OrgNav orgId={orgId} orgName={org.name} />
-      <section className="flex flex-col gap-4">
-        <h2 className="text-lg font-medium">Add project</h2>
-        <ProjectForm organizationId={orgId} clients={clients || []} />
-      </section>
+    <div className="mx-auto flex w-full max-w-5xl flex-col gap-8">
+      <PageHeader
+        eyebrow="Delivery"
+        title="Projects"
+        description="Client is optional. Clarity is not."
+      />
+
       {error ? (
-        <p className="rounded border border-amber-300 bg-amber-50 px-3 py-2 text-sm text-amber-950">
-          {error.message}. If the table is missing, run{" "}
-          <code>supabase/migrations/20261203_clients_projects.sql</code>.
-        </p>
+        <Alert tone="warn" title="Projects unavailable">
+          {error.message}. Run{" "}
+          <code className="font-semibold">20261203_clients_projects.sql</code> if
+          tables are missing.
+        </Alert>
       ) : null}
-      <section className="flex flex-col gap-3">
-        <h2 className="text-lg font-medium">Projects</h2>
-        {(projects || []).length === 0 ? (
-          <p className="text-sm text-zinc-600">No projects yet.</p>
-        ) : (
-          <ul className="flex flex-col gap-2">
-            {(projects || []).map((project) => {
-              const clientValue = project.clients as
-                | { name: string }
-                | { name: string }[]
-                | null
-              const clientName = Array.isArray(clientValue)
-                ? clientValue[0]?.name
-                : clientValue?.name
-              return (
-                <li
-                  key={project.id}
-                  className="rounded border border-zinc-200 px-4 py-3 text-sm"
-                >
-                  <p className="font-medium">{project.name}</p>
-                  <p className="text-zinc-500">
-                    {project.status}
-                    {" · "}
-                    {clientName || "No client"}
-                    {project.commercial_value != null
-                      ? ` · ${project.currency} ${project.commercial_value}`
-                      : ""}
-                  </p>
-                </li>
-              )
-            })}
-          </ul>
-        )}
-      </section>
-    </main>
+
+      <div className="grid gap-6 lg:grid-cols-[minmax(0,22rem)_1fr]">
+        <section className="sf-card h-fit px-5 py-5">
+          <h2 className="text-base font-extrabold text-sf-text">New project</h2>
+          <p className="mt-1 mb-4 text-sm text-sf-text-muted">
+            Drafts can wait for a client.
+          </p>
+          <ProjectForm organizationId={orgId} clients={clients || []} />
+        </section>
+
+        <section className="flex flex-col gap-3">
+          <h2 className="text-sm font-bold tracking-wide text-sf-text-muted uppercase">
+            List
+          </h2>
+          {(projects || []).length === 0 ? (
+            <EmptyState
+              title="No projects"
+              description="Start with a name and a status."
+            />
+          ) : (
+            <div className="overflow-hidden rounded-[8px] border-[1.5px] border-sf-border">
+              <table className="w-full border-collapse text-left text-sm">
+                <thead className="bg-sf-surface">
+                  <tr>
+                    <th className="border-b-[1.5px] border-sf-border px-4 py-3 font-bold text-sf-text">
+                      Project
+                    </th>
+                    <th className="border-b-[1.5px] border-sf-border px-4 py-3 font-bold text-sf-text">
+                      Status
+                    </th>
+                    <th className="border-b-[1.5px] border-sf-border px-4 py-3 font-bold text-sf-text">
+                      Client
+                    </th>
+                    <th className="hidden border-b-[1.5px] border-sf-border px-4 py-3 font-bold text-sf-text md:table-cell">
+                      Value
+                    </th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {(projects || []).map((project) => {
+                    const clientValue = project.clients as
+                      | { name: string }
+                      | { name: string }[]
+                      | null
+                    const clientName = Array.isArray(clientValue)
+                      ? clientValue[0]?.name
+                      : clientValue?.name
+                    return (
+                      <tr key={project.id} className="align-top">
+                        <td className="border-b border-sf-border-soft px-4 py-3 font-bold text-sf-text">
+                          {project.name}
+                        </td>
+                        <td className="border-b border-sf-border-soft px-4 py-3">
+                          <span className="inline-flex rounded-full border-[1.5px] border-sf-border px-2.5 py-0.5 text-xs font-bold text-sf-navy">
+                            {project.status}
+                          </span>
+                        </td>
+                        <td className="border-b border-sf-border-soft px-4 py-3 text-sf-text-muted">
+                          {clientName || "No client"}
+                        </td>
+                        <td className="hidden border-b border-sf-border-soft px-4 py-3 text-sf-text-muted md:table-cell">
+                          {project.commercial_value != null
+                            ? `${project.currency} ${project.commercial_value}`
+                            : "—"}
+                        </td>
+                      </tr>
+                    )
+                  })}
+                </tbody>
+              </table>
+            </div>
+          )}
+        </section>
+      </div>
+    </div>
   )
 }
 

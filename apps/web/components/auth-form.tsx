@@ -27,39 +27,35 @@ export const AuthForm = ({ action, submitLabel }: AuthFormProps) => {
 
   return (
     <form onSubmit={handleSubmit} className="flex flex-col gap-4">
-      <label className="flex flex-col gap-1 text-sm">
-        <span className="text-zinc-700">Email</span>
+      <label className="sf-label">
+        Email
         <input
           name="email"
           type="email"
           required
           autoComplete="email"
-          className="rounded border border-zinc-300 px-3 py-2"
+          className="sf-input"
           aria-label="Email"
         />
       </label>
-      <label className="flex flex-col gap-1 text-sm">
-        <span className="text-zinc-700">Password</span>
+      <label className="sf-label">
+        Password
         <input
           name="password"
           type="password"
           required
           minLength={8}
           autoComplete="current-password"
-          className="rounded border border-zinc-300 px-3 py-2"
+          className="sf-input"
           aria-label="Password"
         />
       </label>
       {error ? (
-        <p className="text-sm text-red-700" role="alert">
+        <p className="text-sm font-semibold text-sf-danger" role="alert">
           {error}
         </p>
       ) : null}
-      <button
-        type="submit"
-        disabled={pending}
-        className="rounded bg-zinc-900 px-4 py-2 text-sm font-medium text-white disabled:opacity-60"
-      >
+      <button type="submit" disabled={pending} className="sf-btn sf-btn-primary">
         {pending ? "Please wait…" : submitLabel}
       </button>
     </form>
