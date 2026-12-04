@@ -31,19 +31,26 @@ const ProjectDetailPage = async ({ params }: PageProps) => {
     notFound()
   }
 
-  const [{ data: clients }, { data: scopeDoc, error: scopeError }] = await Promise.all([
-    supabase
-      .from("clients")
-      .select("id, name")
-      .eq("organization_id", orgId)
-      .order("name"),
-    supabase
-      .from("scope_documents")
-      .select("id, summary, updated_at")
-      .eq("project_id", projectId)
-      .eq("organization_id", orgId)
-      .maybeSingle(),
-  ])
+  const [{ data: clients }, { data: scopeDoc, error: scopeError }, { data: versions }] =
+    await Promise.all([
+      supabase
+        .from("clients")
+        .select("id, name")
+        .eq("organization_id", orgId)
+        .order("name"),
+      supabase
+        .from("scope_documents")
+        .select("id, summary, updated_at")
+        .eq("project_id", projectId)
+        .eq("organization_id", orgId)
+        .maybeSingle(),
+      supabase
+        .from("scope_versions")
+        .select("id, version_number, created_at")
+        .eq("project_id", projectId)
+        .eq("organization_id", orgId)
+        .order("version_number", { ascending: false }),
+    ])
 
   const { data: deliverablesRaw } = scopeDoc
     ? await supabase
@@ -88,8 +95,9 @@ const ProjectDetailPage = async ({ params }: PageProps) => {
 
       {missingTables ? (
         <Alert tone="warn" title="Database not ready">
-          Run <code>supabase/migrations/20261204_baseline_scope.sql</code> in the
-          Supabase SQL Editor, then refresh.
+          Run <code>supabase/migrations/20261204_baseline_scope.sql</code> then{" "}
+          <code>20261204_scope_versions.sql</code> in the Supabase SQL Editor, then
+          refresh.
         </Alert>
       ) : null}
 
@@ -178,6 +186,34 @@ const ProjectDetailPage = async ({ params }: PageProps) => {
               endDate={project.end_date}
               canEdit={canEdit}
             />
+          </div>
+
+          <div className="sf-card px-4 py-4">
+            <h2 className="text-[14px] font-semibold text-sf-text">Version history</h2>
+            <p className="mt-1 mb-3 text-[12.5px] text-sf-text-muted">
+              Snapshots only when you click Save as new version.
+            </p>
+            {(versions || []).length === 0 ? (
+              <p className="text-[13px] text-sf-text-soft">No versions yet.</p>
+            ) : (
+              <ul className="flex flex-col gap-1">
+                {(versions || []).map((version) => (
+                  <li key={version.id}>
+                    <Link
+                      href={`/app/org/${orgId}/projects/${projectId}/versions/${version.id}`}
+                      className="flex items-center justify-between rounded-[10px] px-2 py-2 text-[13px] transition-colors duration-150 hover:bg-sf-canvas"
+                    >
+                      <span className="font-medium text-sf-accent">
+                        Version {version.version_number}
+                      </span>
+                      <span className="text-[12px] text-sf-text-soft">
+                        {new Date(version.created_at).toLocaleDateString()}
+                      </span>
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            )}
           </div>
         </aside>
       </div>

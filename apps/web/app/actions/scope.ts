@@ -3,6 +3,12 @@
 import { revalidatePath } from "next/cache"
 import { createClient } from "@/lib/supabase/server"
 
+type ScopeLine = {
+  title: string
+  notes: string | null
+  sort_order: number
+}
+
 const assertOwner = async (orgId: string) => {
   const supabase = await createClient()
   const {
@@ -29,6 +35,153 @@ const assertOwner = async (orgId: string) => {
   }
 
   return { supabase, user, error: null }
+}
+
+const parseLines = (formData: FormData) => {
+  const titles = formData.getAll("deliverable_title").map((v) => String(v).trim())
+  const notes = formData.getAll("deliverable_notes").map((v) => String(v).trim())
+
+  return titles
+    .map((title, index) => ({
+      title,
+      notes: notes[index] ? notes[index] : null,
+      sort_order: index,
+    }))
+    .filter((line) => line.title.length > 0)
+}
+
+const upsertCurrentScope = async ({
+  supabase,
+  userId,
+  orgId,
+  projectId,
+  summary,
+  lines,
+}: {
+  supabase: Awaited<ReturnType<typeof createClient>>
+  userId: string
+  orgId: string
+  projectId: string
+  summary: string
+  lines: ScopeLine[]
+}) => {
+  const { data: project } = await supabase
+    .from("projects")
+    .select("id, client_id")
+    .eq("id", projectId)
+    .eq("organization_id", orgId)
+    .maybeSingle()
+
+  if (!project) {
+    return { error: "Project not found.", scopeId: null as string | null }
+  }
+
+  if (!project.client_id) {
+    return {
+      error: "Link a client to this project before saving baseline scope.",
+      scopeId: null as string | null,
+    }
+  }
+
+  const { data: existing } = await supabase
+    .from("scope_documents")
+    .select("id")
+    .eq("project_id", projectId)
+    .eq("organization_id", orgId)
+    .maybeSingle()
+
+  let scopeId = existing?.id as string | undefined
+
+  if (scopeId) {
+    const { error: updateError } = await supabase
+      .from("scope_documents")
+      .update({
+        summary,
+        updated_by: userId,
+        updated_at: new Date().toISOString(),
+      })
+      .eq("id", scopeId)
+      .eq("organization_id", orgId)
+
+    if (updateError) {
+      return { error: updateError.message, scopeId: null as string | null }
+    }
+  } else {
+    const { data: created, error: insertError } = await supabase
+      .from("scope_documents")
+      .insert({
+        organization_id: orgId,
+        project_id: projectId,
+        summary,
+        created_by: userId,
+        updated_by: userId,
+      })
+      .select("id")
+      .single()
+
+    if (insertError || !created) {
+      return {
+        error: insertError?.message || "Could not create scope.",
+        scopeId: null as string | null,
+      }
+    }
+
+    scopeId = created.id
+  }
+
+  const { data: inserted, error: linesError } = await supabase
+    .from("scope_deliverables")
+    .insert(
+      lines.map((line) => ({
+        organization_id: orgId,
+        scope_document_id: scopeId,
+        title: line.title,
+        notes: line.notes,
+        sort_order: line.sort_order,
+      }))
+    )
+    .select("id")
+
+  if (linesError || !inserted?.length) {
+    return {
+      error: linesError?.message || "Could not save deliverables.",
+      scopeId: null as string | null,
+    }
+  }
+
+  const keepIds = inserted.map((row) => row.id)
+  const { data: allLines, error: listError } = await supabase
+    .from("scope_deliverables")
+    .select("id")
+    .eq("scope_document_id", scopeId)
+    .eq("organization_id", orgId)
+
+  if (listError) {
+    return { error: listError.message, scopeId: null as string | null }
+  }
+
+  const staleIds = (allLines || [])
+    .map((row) => row.id)
+    .filter((id) => !keepIds.includes(id))
+
+  if (staleIds.length > 0) {
+    const { error: deleteError } = await supabase
+      .from("scope_deliverables")
+      .delete()
+      .in("id", staleIds)
+      .eq("organization_id", orgId)
+
+    if (deleteError) {
+      return { error: deleteError.message, scopeId: null as string | null }
+    }
+  }
+
+  return { error: null as string | null, scopeId }
+}
+
+const revalidateProject = (orgId: string, projectId: string) => {
+  revalidatePath(`/app/org/${orgId}/projects/${projectId}`)
+  revalidatePath(`/app/org/${orgId}/projects`)
 }
 
 export const updateProjectCommercial = async (formData: FormData) => {
@@ -85,8 +238,7 @@ export const updateProjectCommercial = async (formData: FormData) => {
     return { error: updateError.message }
   }
 
-  revalidatePath(`/app/org/${orgId}/projects/${projectId}`)
-  revalidatePath(`/app/org/${orgId}/projects`)
+  revalidateProject(orgId, projectId)
   return { error: null }
 }
 
@@ -94,16 +246,7 @@ export const saveBaselineScope = async (formData: FormData) => {
   const orgId = String(formData.get("organization_id") || "")
   const projectId = String(formData.get("project_id") || "")
   const summary = String(formData.get("summary") || "").trim()
-  const titles = formData.getAll("deliverable_title").map((v) => String(v).trim())
-  const notes = formData.getAll("deliverable_notes").map((v) => String(v).trim())
-
-  const lines = titles
-    .map((title, index) => ({
-      title,
-      notes: notes[index] ? notes[index] : null,
-      sort_order: index,
-    }))
-    .filter((line) => line.title.length > 0)
+  const lines = parseLines(formData)
 
   if (lines.length === 0) {
     return { error: "Add at least one deliverable with a title." }
@@ -114,110 +257,94 @@ export const saveBaselineScope = async (formData: FormData) => {
     return { error: error || "Not signed in." }
   }
 
-  const { data: project } = await supabase
-    .from("projects")
-    .select("id, client_id")
-    .eq("id", projectId)
-    .eq("organization_id", orgId)
-    .maybeSingle()
+  const result = await upsertCurrentScope({
+    supabase,
+    userId: user.id,
+    orgId,
+    projectId,
+    summary,
+    lines,
+  })
 
-  if (!project) {
-    return { error: "Project not found." }
+  if (result.error) {
+    return { error: result.error }
   }
 
-  if (!project.client_id) {
-    return { error: "Link a client to this project before saving baseline scope." }
+  revalidateProject(orgId, projectId)
+  return { error: null }
+}
+
+export const saveAsNewScopeVersion = async (formData: FormData) => {
+  const orgId = String(formData.get("organization_id") || "")
+  const projectId = String(formData.get("project_id") || "")
+  const summary = String(formData.get("summary") || "").trim()
+  const lines = parseLines(formData)
+
+  if (lines.length === 0) {
+    return { error: "Add at least one deliverable with a title." }
   }
 
-  const { data: existing } = await supabase
-    .from("scope_documents")
-    .select("id")
+  const { supabase, user, error } = await assertOwner(orgId)
+  if (error || !user) {
+    return { error: error || "Not signed in." }
+  }
+
+  const result = await upsertCurrentScope({
+    supabase,
+    userId: user.id,
+    orgId,
+    projectId,
+    summary,
+    lines,
+  })
+
+  if (result.error || !result.scopeId) {
+    return { error: result.error || "Could not save current scope." }
+  }
+
+  const { data: latest } = await supabase
+    .from("scope_versions")
+    .select("version_number")
     .eq("project_id", projectId)
     .eq("organization_id", orgId)
+    .order("version_number", { ascending: false })
+    .limit(1)
     .maybeSingle()
 
-  let scopeId = existing?.id as string | undefined
+  const nextNumber = (latest?.version_number || 0) + 1
 
-  if (scopeId) {
-    const { error: updateError } = await supabase
-      .from("scope_documents")
-      .update({
-        summary,
-        updated_by: user.id,
-        updated_at: new Date().toISOString(),
-      })
-      .eq("id", scopeId)
-      .eq("organization_id", orgId)
+  const { data: version, error: versionError } = await supabase
+    .from("scope_versions")
+    .insert({
+      organization_id: orgId,
+      project_id: projectId,
+      scope_document_id: result.scopeId,
+      version_number: nextNumber,
+      summary,
+      created_by: user.id,
+    })
+    .select("id, version_number")
+    .single()
 
-    if (updateError) {
-      return { error: updateError.message }
-    }
-  } else {
-    const { data: created, error: insertError } = await supabase
-      .from("scope_documents")
-      .insert({
-        organization_id: orgId,
-        project_id: projectId,
-        summary,
-        created_by: user.id,
-        updated_by: user.id,
-      })
-      .select("id")
-      .single()
-
-    if (insertError || !created) {
-      return { error: insertError?.message || "Could not create scope." }
-    }
-
-    scopeId = created.id
+  if (versionError || !version) {
+    return { error: versionError?.message || "Could not create version." }
   }
 
-  // Insert new lines first, then remove old ones — avoids empty state if insert fails
-  const { data: inserted, error: linesError } = await supabase
-    .from("scope_deliverables")
-    .insert(
-      lines.map((line) => ({
-        organization_id: orgId,
-        scope_document_id: scopeId,
-        title: line.title,
-        notes: line.notes,
-        sort_order: line.sort_order,
-      }))
-    )
-    .select("id")
+  const { error: snapError } = await supabase.from("scope_version_deliverables").insert(
+    lines.map((line) => ({
+      organization_id: orgId,
+      scope_version_id: version.id,
+      title: line.title,
+      notes: line.notes,
+      sort_order: line.sort_order,
+    }))
+  )
 
-  if (linesError || !inserted?.length) {
-    return { error: linesError?.message || "Could not save deliverables." }
+  if (snapError) {
+    return { error: snapError.message }
   }
 
-  const keepIds = inserted.map((row) => row.id)
-  const { data: allLines, error: listError } = await supabase
-    .from("scope_deliverables")
-    .select("id")
-    .eq("scope_document_id", scopeId)
-    .eq("organization_id", orgId)
-
-  if (listError) {
-    return { error: listError.message }
-  }
-
-  const staleIds = (allLines || [])
-    .map((row) => row.id)
-    .filter((id) => !keepIds.includes(id))
-
-  if (staleIds.length > 0) {
-    const { error: deleteError } = await supabase
-      .from("scope_deliverables")
-      .delete()
-      .in("id", staleIds)
-      .eq("organization_id", orgId)
-
-    if (deleteError) {
-      return { error: deleteError.message }
-    }
-  }
-
-  revalidatePath(`/app/org/${orgId}/projects/${projectId}`)
-  revalidatePath(`/app/org/${orgId}/projects`)
-  return { error: null }
+  revalidateProject(orgId, projectId)
+  revalidatePath(`/app/org/${orgId}/projects/${projectId}/versions/${version.id}`)
+  return { error: null, versionId: version.id, versionNumber: version.version_number }
 }

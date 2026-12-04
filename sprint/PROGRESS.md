@@ -10,8 +10,8 @@ Working calendar: `sprint/CALENDAR.md` (not the long original plan).
 | 1 | 2026-11-30 | Done | Join company + live hypothesis page | https://scopeflow-teal.vercel.app/ | Stop. Day 2: three simulated interviews |
 | 2 | 2026-12-03 | Done | Simulated customers + sign in | S01–S03; Bole digital workspace live | Day 3 competitors |
 | 3 | 2026-12-03 | Done | Competitor look + clients/projects + light UI | CRM + Attio-like shell | Closed into Day 4 |
-| 4 | 2026-12-04 | In progress | Short PRD + baseline scope | prd-baseline-scope.md + project detail UI | Run Day 4 SQL; save baseline on a Bole project |
-| 5 | 2026-12-05 | Not started | CEO scope cut + version history | | |
+| 4 | 2026-12-04 | Done | Short PRD + baseline scope | prd + project agreement UI; no attachments | Day 5 version history |
+| 5 | 2026-12-04 | In progress | CEO scope cut + version history | prd-scope-versions + UI | Run versions SQL; freeze v1 on Habesha |
 | 6 | 2026-12-06 | Not started | Price idea + week 1 polish | | |
 | 7 | 2026-12-07 | Not started | Flex — absorbs Day 3 build if it slips | | |
 | 8 | | Not started | Change-request stories + build | | |

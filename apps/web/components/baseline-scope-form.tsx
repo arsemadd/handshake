@@ -3,7 +3,7 @@
 import { useState, type FormEvent } from "react"
 import { useRouter } from "next/navigation"
 import { Plus, Trash2 } from "lucide-react"
-import { saveBaselineScope } from "@/app/actions/scope"
+import { saveAsNewScopeVersion, saveBaselineScope } from "@/app/actions/scope"
 
 type Deliverable = {
   title: string
@@ -35,8 +35,8 @@ export const BaselineScopeForm = ({
       : [{ title: "", notes: "" }]
   )
   const [error, setError] = useState<string | null>(null)
-  const [pending, setPending] = useState(false)
-  const [saved, setSaved] = useState(false)
+  const [pending, setPending] = useState<"save" | "version" | null>(null)
+  const [saved, setSaved] = useState<string | null>(null)
 
   const handleAddLine = () => {
     setLines((prev) => [...prev, { title: "", notes: "" }])
@@ -56,13 +56,7 @@ export const BaselineScopeForm = ({
     )
   }
 
-  const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
-    event.preventDefault()
-    if (!canEdit) return
-    setError(null)
-    setSaved(false)
-    setPending(true)
-
+  const buildFormData = () => {
     const formData = new FormData()
     formData.set("organization_id", organizationId)
     formData.set("project_id", projectId)
@@ -71,16 +65,43 @@ export const BaselineScopeForm = ({
       formData.append("deliverable_title", line.title)
       formData.append("deliverable_notes", line.notes)
     })
+    return formData
+  }
 
-    const result = await saveBaselineScope(formData)
+  const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault()
+    if (!canEdit) return
+    setError(null)
+    setSaved(null)
+    setPending("save")
+
+    const result = await saveBaselineScope(buildFormData())
     if (result.error) {
       setError(result.error)
-      setPending(false)
+      setPending(null)
       return
     }
 
-    setSaved(true)
-    setPending(false)
+    setSaved("Current scope saved (not a new version).")
+    setPending(null)
+    router.refresh()
+  }
+
+  const handleSaveAsNewVersion = async () => {
+    if (!canEdit) return
+    setError(null)
+    setSaved(null)
+    setPending("version")
+
+    const result = await saveAsNewScopeVersion(buildFormData())
+    if (result.error) {
+      setError(result.error)
+      setPending(null)
+      return
+    }
+
+    setSaved(`Version ${result.versionNumber} saved. Old versions stay read-only.`)
+    setPending(null)
     router.refresh()
   }
 
@@ -174,17 +195,31 @@ export const BaselineScopeForm = ({
       ) : null}
       {saved ? (
         <p className="text-[13px] font-medium text-sf-success" role="status">
-          Baseline saved.
+          {saved}
         </p>
       ) : null}
 
-      <button
-        type="submit"
-        disabled={pending || !hasClient}
-        className="sf-btn sf-btn-primary self-start"
-      >
-        {pending ? "Saving…" : "Save baseline scope"}
-      </button>
+      <div className="flex flex-wrap gap-2">
+        <button
+          type="submit"
+          disabled={pending !== null || !hasClient}
+          className="sf-btn sf-btn-primary"
+        >
+          {pending === "save" ? "Saving…" : "Save baseline"}
+        </button>
+        <button
+          type="button"
+          onClick={handleSaveAsNewVersion}
+          disabled={pending !== null || !hasClient}
+          className="sf-btn sf-btn-secondary"
+        >
+          {pending === "version" ? "Saving version…" : "Save as new version"}
+        </button>
+      </div>
+      <p className="text-[12.5px] text-sf-text-soft">
+        Save baseline updates the current agreement. Save as new version freezes a
+        snapshot you can open later (read-only).
+      </p>
     </form>
   )
 }

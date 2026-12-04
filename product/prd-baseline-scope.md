@@ -46,7 +46,9 @@ When an agency owner starts a project with a client, they want to record and pre
 - Invoices, payments, tax  
 - Chat / WhatsApp / notifications  
 - Tasks, time tracking, delivery board  
-- PDF export, version history (version history is Day 5)
+- PDF export  
+- File attachments on deliverables (deferred; Day 4 cut D-012)  
+- Version history (Day 5)
 
 ## 7. Out of product (always for beta)
 
