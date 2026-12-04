@@ -11,8 +11,8 @@ Working calendar: `sprint/CALENDAR.md` (not the long original plan).
 | 2 | 2026-12-03 | Done | Simulated customers + sign in | S01–S03; Bole digital workspace live | Day 3 competitors |
 | 3 | 2026-12-03 | Done | Competitor look + clients/projects + light UI | CRM + Attio-like shell | Closed into Day 4 |
 | 4 | 2026-12-04 | Done | Short PRD + baseline scope | prd + project agreement UI; no attachments | Day 5 version history |
-| 5 | 2026-12-04 | In progress | CEO scope cut + version history | prd-scope-versions + UI | Run versions SQL; freeze v1 on Habesha |
-| 6 | 2026-12-06 | Not started | Price idea + week 1 polish | | |
+| 5 | 2026-12-04 | Done | CEO scope cut + version history | v1 frozen on Habesha; D-013 | Day 6 pricing practice + polish |
+| 6 | 2026-12-04 | Not started | Price idea + week 1 polish | | Start when ready |
 | 7 | 2026-12-07 | Not started | Flex — absorbs Day 3 build if it slips | | |
 | 8 | | Not started | Change-request stories + build | | |
 | 9 | | Not started | Approval rules + build | | |
