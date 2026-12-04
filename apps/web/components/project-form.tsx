@@ -23,14 +23,15 @@ export const ProjectForm = ({ organizationId, clients }: ProjectFormProps) => {
     setPending(true)
     const form = event.currentTarget
     const formData = new FormData(form)
-    const result = await createProjectRecord(formData)
-    if (result.error) {
-      setError(result.error)
+    try {
+      const result = await createProjectRecord(formData)
+      if (result?.error) {
+        setError(result.error)
+        setPending(false)
+      }
+    } catch {
       setPending(false)
-      return
     }
-    form.reset()
-    setPending(false)
   }
 
   return (

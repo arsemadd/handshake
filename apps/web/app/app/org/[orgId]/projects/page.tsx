@@ -1,3 +1,4 @@
+import Link from "next/link"
 import { notFound } from "next/navigation"
 import { ProjectForm } from "@/components/project-form"
 import { Alert } from "@/components/ui/alert"
@@ -108,7 +109,12 @@ const ProjectsPage = async ({ params }: PageProps) => {
                         className="border-t border-sf-border transition-colors duration-150 hover:bg-sf-canvas/60"
                       >
                         <td className="px-4 py-3 text-[14px] font-medium text-sf-text">
-                          {project.name}
+                          <Link
+                            href={`/app/org/${orgId}/projects/${project.id}`}
+                            className="text-sf-accent hover:underline"
+                          >
+                            {project.name}
+                          </Link>
                         </td>
                         <td className="px-4 py-3">
                           <span className={statusBadge(project.status)}>

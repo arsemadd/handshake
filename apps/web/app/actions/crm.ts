@@ -1,6 +1,7 @@
 "use server"
 
 import { revalidatePath } from "next/cache"
+import { redirect } from "next/navigation"
 import { createClient } from "@/lib/supabase/server"
 
 const assertMember = async (orgId: string) => {
@@ -102,23 +103,27 @@ export const createProjectRecord = async (formData: FormData) => {
     }
   }
 
-  const { error: insertError } = await supabase.from("projects").insert({
-    organization_id: orgId,
-    client_id: clientId,
-    name,
-    status,
-    currency,
-    commercial_value: commercialValue,
-    start_date: startDate,
-    end_date: endDate,
-    created_by: user.id,
-  })
+  const { data: created, error: insertError } = await supabase
+    .from("projects")
+    .insert({
+      organization_id: orgId,
+      client_id: clientId,
+      name,
+      status,
+      currency,
+      commercial_value: commercialValue,
+      start_date: startDate,
+      end_date: endDate,
+      created_by: user.id,
+    })
+    .select("id")
+    .single()
 
-  if (insertError) {
-    return { error: insertError.message }
+  if (insertError || !created) {
+    return { error: insertError?.message || "Could not create project." }
   }
 
   revalidatePath(`/app/org/${orgId}/projects`)
   revalidatePath(`/app/org/${orgId}`)
-  return { error: null }
+  redirect(`/app/org/${orgId}/projects/${created.id}`)
 }
