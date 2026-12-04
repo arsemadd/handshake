@@ -39,10 +39,20 @@ const ProjectDetailPage = async ({ params }: PageProps) => {
       .order("name"),
     supabase
       .from("scope_documents")
-      .select("id, summary, updated_at, scope_deliverables(id, title, notes, sort_order)")
+      .select("id, summary, updated_at")
       .eq("project_id", projectId)
+      .eq("organization_id", orgId)
       .maybeSingle(),
   ])
+
+  const { data: deliverablesRaw } = scopeDoc
+    ? await supabase
+        .from("scope_deliverables")
+        .select("id, title, notes, sort_order")
+        .eq("scope_document_id", scopeDoc.id)
+        .eq("organization_id", orgId)
+        .order("sort_order", { ascending: true })
+    : { data: [] as { id: string; title: string; notes: string | null; sort_order: number }[] }
 
   const clientValue = project.clients as
     | { id: string; name: string; email: string | null }
@@ -50,12 +60,7 @@ const ProjectDetailPage = async ({ params }: PageProps) => {
     | null
   const client = Array.isArray(clientValue) ? clientValue[0] : clientValue
 
-  const deliverablesRaw = scopeDoc?.scope_deliverables as
-    | { id: string; title: string; notes: string | null; sort_order: number }[]
-    | null
-  const deliverables = (deliverablesRaw || [])
-    .slice()
-    .sort((a, b) => a.sort_order - b.sort_order)
+  const deliverables = deliverablesRaw || []
 
   const canEdit = role === "owner"
   const hasScope = Boolean(scopeDoc)
@@ -142,6 +147,7 @@ const ProjectDetailPage = async ({ params }: PageProps) => {
           ) : null}
 
           <BaselineScopeForm
+            key={scopeDoc?.updated_at || "new-scope"}
             organizationId={orgId}
             projectId={projectId}
             initialSummary={scopeDoc?.summary || ""}

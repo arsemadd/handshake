@@ -1,6 +1,7 @@
 "use client"
 
 import { useState, type FormEvent } from "react"
+import { useRouter } from "next/navigation"
 import { Plus, Trash2 } from "lucide-react"
 import { saveBaselineScope } from "@/app/actions/scope"
 
@@ -26,6 +27,7 @@ export const BaselineScopeForm = ({
   hasClient,
   canEdit,
 }: BaselineScopeFormProps) => {
+  const router = useRouter()
   const [summary, setSummary] = useState(initialSummary)
   const [lines, setLines] = useState<Deliverable[]>(
     initialDeliverables.length > 0
@@ -79,6 +81,7 @@ export const BaselineScopeForm = ({
 
     setSaved(true)
     setPending(false)
+    router.refresh()
   }
 
   if (!canEdit) {
@@ -139,13 +142,14 @@ export const BaselineScopeForm = ({
                   placeholder="Deliverable title"
                   aria-label={`Deliverable ${index + 1} title`}
                 />
-                <input
+                <textarea
                   value={line.notes}
                   onChange={(event) =>
                     handleLineChange(index, "notes", event.target.value)
                   }
+                  rows={3}
                   className="sf-input"
-                  placeholder="Optional note"
+                  placeholder="Notes — what’s included, what’s not, acceptance criteria"
                   aria-label={`Deliverable ${index + 1} notes`}
                 />
               </div>

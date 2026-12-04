@@ -1,6 +1,7 @@
 "use client"
 
 import { useState, type FormEvent } from "react"
+import { useRouter } from "next/navigation"
 import { updateProjectCommercial } from "@/app/actions/scope"
 
 type ClientOption = {
@@ -33,6 +34,7 @@ export const ProjectCommercialForm = ({
   endDate,
   canEdit,
 }: ProjectCommercialFormProps) => {
+  const router = useRouter()
   const [error, setError] = useState<string | null>(null)
   const [pending, setPending] = useState(false)
   const [saved, setSaved] = useState(false)
@@ -52,6 +54,7 @@ export const ProjectCommercialForm = ({
     }
     setSaved(true)
     setPending(false)
+    router.refresh()
   }
 
   if (!canEdit) {

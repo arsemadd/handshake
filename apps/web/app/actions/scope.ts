@@ -100,7 +100,7 @@ export const saveBaselineScope = async (formData: FormData) => {
   const lines = titles
     .map((title, index) => ({
       title,
-      notes: notes[index] || null,
+      notes: notes[index] ? notes[index] : null,
       sort_order: index,
     }))
     .filter((line) => line.title.length > 0)
@@ -133,6 +133,7 @@ export const saveBaselineScope = async (formData: FormData) => {
     .from("scope_documents")
     .select("id")
     .eq("project_id", projectId)
+    .eq("organization_id", orgId)
     .maybeSingle()
 
   let scopeId = existing?.id as string | undefined
@@ -150,15 +151,6 @@ export const saveBaselineScope = async (formData: FormData) => {
 
     if (updateError) {
       return { error: updateError.message }
-    }
-
-    const { error: deleteError } = await supabase
-      .from("scope_deliverables")
-      .delete()
-      .eq("scope_document_id", scopeId)
-
-    if (deleteError) {
-      return { error: deleteError.message }
     }
   } else {
     const { data: created, error: insertError } = await supabase
@@ -180,18 +172,49 @@ export const saveBaselineScope = async (formData: FormData) => {
     scopeId = created.id
   }
 
-  const { error: linesError } = await supabase.from("scope_deliverables").insert(
-    lines.map((line) => ({
-      organization_id: orgId,
-      scope_document_id: scopeId,
-      title: line.title,
-      notes: line.notes,
-      sort_order: line.sort_order,
-    }))
-  )
+  // Insert new lines first, then remove old ones — avoids empty state if insert fails
+  const { data: inserted, error: linesError } = await supabase
+    .from("scope_deliverables")
+    .insert(
+      lines.map((line) => ({
+        organization_id: orgId,
+        scope_document_id: scopeId,
+        title: line.title,
+        notes: line.notes,
+        sort_order: line.sort_order,
+      }))
+    )
+    .select("id")
 
-  if (linesError) {
-    return { error: linesError.message }
+  if (linesError || !inserted?.length) {
+    return { error: linesError?.message || "Could not save deliverables." }
+  }
+
+  const keepIds = inserted.map((row) => row.id)
+  const { data: allLines, error: listError } = await supabase
+    .from("scope_deliverables")
+    .select("id")
+    .eq("scope_document_id", scopeId)
+    .eq("organization_id", orgId)
+
+  if (listError) {
+    return { error: listError.message }
+  }
+
+  const staleIds = (allLines || [])
+    .map((row) => row.id)
+    .filter((id) => !keepIds.includes(id))
+
+  if (staleIds.length > 0) {
+    const { error: deleteError } = await supabase
+      .from("scope_deliverables")
+      .delete()
+      .in("id", staleIds)
+      .eq("organization_id", orgId)
+
+    if (deleteError) {
+      return { error: deleteError.message }
+    }
   }
 
   revalidatePath(`/app/org/${orgId}/projects/${projectId}`)
