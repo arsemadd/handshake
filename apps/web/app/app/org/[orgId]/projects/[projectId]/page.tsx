@@ -2,6 +2,7 @@ import Link from "next/link"
 import { notFound } from "next/navigation"
 import { BaselineScopeForm } from "@/components/baseline-scope-form"
 import { ProjectCommercialForm } from "@/components/project-commercial-form"
+import { ChangeRequestForm } from "@/components/change-request-form"
 import { Alert } from "@/components/ui/alert"
 import { PageHeader } from "@/components/ui/page-header"
 import { requireOrgAccess } from "@/lib/org"
@@ -31,8 +32,12 @@ const ProjectDetailPage = async ({ params }: PageProps) => {
     notFound()
   }
 
-  const [{ data: clients }, { data: scopeDoc, error: scopeError }, { data: versions }] =
-    await Promise.all([
+  const [
+    { data: clients },
+    { data: scopeDoc, error: scopeError },
+    { data: versions },
+    { error: changeRequestsError },
+  ] = await Promise.all([
       supabase
         .from("clients")
         .select("id, name")
@@ -50,6 +55,12 @@ const ProjectDetailPage = async ({ params }: PageProps) => {
         .eq("project_id", projectId)
         .eq("organization_id", orgId)
         .order("version_number", { ascending: false }),
+      supabase
+        .from("scope_change_requests")
+        .select("id")
+        .eq("project_id", projectId)
+        .eq("organization_id", orgId)
+        .limit(1),
     ])
 
   const { data: deliverablesRaw } = scopeDoc
@@ -74,6 +85,9 @@ const ProjectDetailPage = async ({ params }: PageProps) => {
   const missingTables =
     scopeError?.message?.toLowerCase().includes("does not exist") ||
     scopeError?.code === "42P01"
+  const missingChangeRequestsTables =
+    changeRequestsError?.message?.toLowerCase().includes("does not exist") ||
+    changeRequestsError?.code === "42P01"
 
   return (
     <div className="mx-auto flex w-full max-w-6xl flex-col gap-6">
@@ -213,6 +227,26 @@ const ProjectDetailPage = async ({ params }: PageProps) => {
                   </li>
                 ))}
               </ul>
+            )}
+          </div>
+
+          <div className="sf-card px-4 py-4">
+            <h2 className="text-[14px] font-semibold text-sf-text">Change requests</h2>
+            <p className="mt-1 mb-3 text-[12.5px] text-sf-text-muted">
+              Owner can submit a requested scope change. Approval workflow comes later.
+            </p>
+
+            {missingChangeRequestsTables ? (
+              <Alert tone="warn" title="Run Day 8 migration">
+                Run <code>supabase/migrations/20261205_change_requests.sql</code> in the Supabase SQL Editor, then refresh.
+              </Alert>
+            ) : (
+              <ChangeRequestForm
+                organizationId={orgId}
+                projectId={projectId}
+                hasClient={Boolean(project.client_id)}
+                canSubmit={canEdit}
+              />
             )}
           </div>
         </aside>

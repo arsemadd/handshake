@@ -14,7 +14,7 @@ Working calendar: `sprint/CALENDAR.md` (not the long original plan).
 | 5 | 2026-12-04 | Done | CEO scope cut + version history | v1 frozen on Habesha; D-013 | Day 6 pricing practice + polish |
 | 6 | 2026-12-04 | Done | One-plan pricing hypothesis + UI redesign pass | `company/PRICING_HYPOTHESIS.md`; shell redesign inspired by reference | Day 7 flex or extra polish |
 | 7 | 2026-12-07 | Done | UI polish for scope agreement + version history (readable snapshot, line cards, version links) | BaselineScopeForm + project/version pages | Continue only if issues appear |
-| 8 | | Not started | Change-request stories + build | | |
+| 8 | | Done | Change-request create/submit workflow (owner submits request + proposed changes) | 20261205_change_requests.sql; `submitScopeChangeRequest`; `ChangeRequestForm` | Day 9: approval / reject / revise rules |
 | 9 | | Not started | Approval rules + build | | |
 | 10 | | Not started | Client view | | |
 | 11 | | Not started | CEO payment fight + lock totals | | |

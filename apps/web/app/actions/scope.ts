@@ -348,3 +348,64 @@ export const saveAsNewScopeVersion = async (formData: FormData) => {
   revalidatePath(`/app/org/${orgId}/projects/${projectId}/versions/${version.id}`)
   return { error: null, versionId: version.id, versionNumber: version.version_number }
 }
+
+const parseChangeLines = (formData: FormData) => {
+  // Reuse the same field names as baseline deliverables for simplicity.
+  // Each line is a proposed change item to capture "what changed".
+  return parseLines(formData)
+}
+
+export const submitScopeChangeRequest = async (formData: FormData) => {
+  const orgId = String(formData.get("organization_id") || "")
+  const projectId = String(formData.get("project_id") || "")
+  const summary = String(formData.get("summary") || "").trim()
+  const lines = parseChangeLines(formData)
+
+  if (!summary) {
+    return { error: "Add a short description of the requested change." }
+  }
+
+  if (lines.length === 0) {
+    return { error: "Add at least one change line with a title." }
+  }
+
+  const { supabase, user, error } = await assertOwner(orgId)
+  if (error || !user) {
+    return { error: error || "Not signed in." }
+  }
+
+  const { data: request, error: requestError } = await supabase
+    .from("scope_change_requests")
+    .insert({
+      organization_id: orgId,
+      project_id: projectId,
+      summary,
+      status: "submitted",
+      created_by: user.id,
+    })
+    .select("id")
+    .single()
+
+  if (requestError || !request?.id) {
+    return { error: requestError?.message || "Could not submit change request." }
+  }
+
+  const { error: linesError } = await supabase
+    .from("scope_change_request_lines")
+    .insert(
+      lines.map((line) => ({
+        organization_id: orgId,
+        scope_change_request_id: request.id,
+        title: line.title,
+        notes: line.notes,
+        sort_order: line.sort_order,
+      }))
+    )
+
+  if (linesError) {
+    return { error: linesError.message }
+  }
+
+  revalidateProject(orgId, projectId)
+  return { error: null, changeRequestId: request.id }
+}
