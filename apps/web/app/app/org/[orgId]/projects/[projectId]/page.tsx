@@ -111,7 +111,7 @@ const ProjectDetailPage = async ({ params }: PageProps) => {
           </p>
 
           {hasScope ? (
-            <div className="mb-6 rounded-[12px] border border-sf-border bg-sf-canvas/40 px-4 py-4">
+            <div className="mb-6 rounded-[16px] border border-sf-border bg-white/55 px-5 py-5">
               <p className="text-[12px] font-medium tracking-[0.04em] text-sf-text-soft uppercase">
                 Readable view
               </p>
@@ -201,7 +201,7 @@ const ProjectDetailPage = async ({ params }: PageProps) => {
                   <li key={version.id}>
                     <Link
                       href={`/app/org/${orgId}/projects/${projectId}/versions/${version.id}`}
-                      className="flex items-center justify-between rounded-[10px] px-2 py-2 text-[13px] transition-colors duration-150 hover:bg-sf-canvas"
+                      className="flex items-center justify-between rounded-[14px] px-3 py-2.5 text-[13px] transition-colors duration-150 hover:bg-white/70"
                     >
                       <span className="font-medium text-sf-accent">
                         Version {version.version_number}

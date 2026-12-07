@@ -116,7 +116,7 @@ export const BaselineScopeForm = ({
   return (
     <form onSubmit={handleSubmit} className="flex flex-col gap-4">
       {!hasClient ? (
-        <p className="rounded-[10px] border border-sf-pending bg-sf-pending-soft px-3 py-2 text-[13px] text-sf-pending">
+        <p className="rounded-[16px] border border-sf-pending bg-sf-pending-soft px-4 py-2.5 text-[13px] text-sf-pending">
           Link a client on this project before you can save baseline scope.
         </p>
       ) : null}
@@ -150,7 +150,7 @@ export const BaselineScopeForm = ({
         {lines.map((line, index) => (
           <div
             key={`line-${index}`}
-            className="rounded-[10px] border border-sf-border bg-sf-canvas/50 p-3"
+            className="rounded-[16px] border border-sf-border bg-white/55 p-4"
           >
             <div className="flex items-start gap-2">
               <div className="flex min-w-0 flex-1 flex-col gap-2">
@@ -177,7 +177,7 @@ export const BaselineScopeForm = ({
               <button
                 type="button"
                 onClick={() => handleRemoveLine(index)}
-                className="sf-btn sf-btn-ghost mt-1"
+                className="sf-btn sf-btn-ghost mt-0.5"
                 aria-label={`Remove deliverable ${index + 1}`}
                 disabled={lines.length <= 1}
               >

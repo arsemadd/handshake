@@ -48,7 +48,7 @@ export const ShellNav = ({ items, variant }: ShellNavProps) => {
   if (variant === "mobile") {
     return (
       <nav
-        className="flex gap-2 overflow-x-auto border-b border-sf-border bg-sf-surface px-4 py-2 md:hidden"
+        className="mb-3 flex gap-2 overflow-x-auto rounded-[22px] border border-sf-border bg-sf-surface px-3 py-2 shadow-[var(--sf-shadow-float)] md:hidden"
         aria-label="Mobile"
       >
         {items.map((item) => {
@@ -60,8 +60,8 @@ export const ShellNav = ({ items, variant }: ShellNavProps) => {
               href={item.href}
               className={
                 active
-                  ? "sf-btn sf-btn-primary whitespace-nowrap text-xs"
-                  : "sf-btn sf-btn-secondary whitespace-nowrap text-xs"
+                  ? "inline-flex whitespace-nowrap rounded-full bg-sf-shell px-3 py-2 text-xs font-semibold text-sf-accent"
+                  : "inline-flex whitespace-nowrap rounded-full border border-sf-border bg-white/55 px-3 py-2 text-xs font-medium text-sf-text-muted"
               }
               aria-current={active ? "page" : undefined}
             >
@@ -75,7 +75,7 @@ export const ShellNav = ({ items, variant }: ShellNavProps) => {
   }
 
   return (
-    <nav className="mt-5 flex flex-col gap-0.5" aria-label="Workspace">
+    <nav className="mt-5 flex flex-col gap-1" aria-label="Workspace">
       {items.map((item) => {
         const active = isActive(pathname, item.href, item.exact)
         const Icon = item.icon ? iconMap[item.icon] : null
@@ -85,8 +85,8 @@ export const ShellNav = ({ items, variant }: ShellNavProps) => {
             href={item.href}
             className={
               active
-                ? "flex items-center gap-2.5 rounded-[10px] bg-sf-accent-soft px-2.5 py-2 text-[13.5px] font-semibold text-sf-accent transition-colors duration-150"
-                : "flex items-center gap-2.5 rounded-[10px] px-2.5 py-2 text-[13.5px] font-medium text-sf-text-muted transition-colors duration-150 hover:bg-sf-canvas hover:text-sf-text"
+                ? "flex items-center gap-2.5 rounded-[16px] bg-sf-accent px-3 py-2.5 text-[13.5px] font-semibold text-sf-accent-strong transition-colors duration-150"
+                : "flex items-center gap-2.5 rounded-[16px] px-3 py-2.5 text-[13.5px] font-medium text-white/68 transition-colors duration-150 hover:bg-white/7 hover:text-white"
             }
             aria-current={active ? "page" : undefined}
           >
