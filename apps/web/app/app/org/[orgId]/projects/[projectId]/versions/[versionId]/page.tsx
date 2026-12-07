@@ -58,7 +58,7 @@ const ScopeVersionPage = async ({ params }: PageProps) => {
   return (
     <div className="mx-auto flex w-full max-w-3xl flex-col gap-6">
       <div className="flex flex-wrap items-center gap-2 text-[13px] text-sf-text-muted">
-        <Link href={`/app/org/${orgId}/projects/${projectId}`} className="text-sf-accent">
+        <Link href={`/app/org/${orgId}/projects/${projectId}`} className="sf-link">
           {project.name}
         </Link>
         <span>/</span>

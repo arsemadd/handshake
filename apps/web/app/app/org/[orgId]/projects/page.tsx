@@ -111,7 +111,7 @@ const ProjectsPage = async ({ params }: PageProps) => {
                         <td className="px-4 py-3 text-[14px] font-medium text-sf-text">
                           <Link
                             href={`/app/org/${orgId}/projects/${project.id}`}
-                            className="text-sf-accent hover:underline"
+                            className="sf-link"
                           >
                             {project.name}
                           </Link>

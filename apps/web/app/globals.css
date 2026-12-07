@@ -1,31 +1,32 @@
 @import "tailwindcss";
 
 :root {
-  --sf-canvas: #f3f0e4;
-  --sf-surface: #fbf8ee;
-  --sf-surface-muted: #f1ecdb;
-  --sf-text: #181713;
-  --sf-text-muted: #5e5a50;
-  --sf-text-soft: #8a8579;
+  --sf-canvas: #f4f5f7;
+  --sf-surface: #ffffff;
+  --sf-surface-muted: #f8f8f6;
+  --sf-text: #171717;
+  --sf-text-muted: #5c5c5c;
+  --sf-text-soft: #8a8a8a;
+  --sf-link: #171717;
   --sf-accent: #dff247;
-  --sf-accent-soft: #edf5bf;
-  --sf-accent-hover: #c8df31;
-  --sf-accent-strong: #202018;
+  --sf-accent-soft: #f3f8c9;
+  --sf-accent-hover: #cfe236;
+  --sf-accent-strong: #171717;
   --sf-success: #1f6b57;
-  --sf-success-soft: #dbeee7;
+  --sf-success-soft: #e5f4ef;
   --sf-pending: #8b5e11;
-  --sf-pending-soft: #f6e7c7;
+  --sf-pending-soft: #f7edd8;
   --sf-attention: #a64141;
-  --sf-attention-soft: #f4dddd;
-  --sf-border: #ddd6c3;
-  --sf-border-strong: #bdb39e;
-  --sf-shell: #171612;
-  --sf-shell-soft: #24221c;
-  --sf-shell-border: rgba(255, 255, 255, 0.08);
-  --sf-radius: 20px;
-  --sf-radius-sm: 14px;
-  --sf-shadow-float: 0 18px 42px rgba(24, 23, 19, 0.1);
-  --sf-shadow-shell: 0 20px 50px rgba(13, 12, 10, 0.22);
+  --sf-attention-soft: #f8e8e8;
+  --sf-border: #e6e6e3;
+  --sf-border-strong: #cfcfc9;
+  --sf-shell: #171717;
+  --sf-shell-soft: #2a2a2a;
+  --sf-shell-border: #ebebe8;
+  --sf-radius: 18px;
+  --sf-radius-sm: 12px;
+  --sf-shadow-float: 0 10px 30px rgba(23, 23, 23, 0.06);
+  --sf-shadow-shell: 0 1px 0 rgba(23, 23, 23, 0.04);
   --background: var(--sf-canvas);
   --foreground: var(--sf-text);
 }
@@ -39,6 +40,7 @@
   --color-sf-text: var(--sf-text);
   --color-sf-text-muted: var(--sf-text-muted);
   --color-sf-text-soft: var(--sf-text-soft);
+  --color-sf-link: var(--sf-link);
   --color-sf-accent: var(--sf-accent);
   --color-sf-accent-soft: var(--sf-accent-soft);
   --color-sf-accent-hover: var(--sf-accent-hover);
@@ -69,9 +71,6 @@ body {
   font-family: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
   font-size: 14.5px;
   line-height: 1.5;
-  background-image:
-    radial-gradient(circle at top left, rgba(223, 242, 71, 0.18), transparent 22rem),
-    radial-gradient(circle at top right, rgba(255, 255, 255, 0.55), transparent 24rem);
 }
 
 ::selection {
@@ -106,7 +105,7 @@ body {
   width: 100%;
   border: 1px solid var(--sf-border);
   border-radius: var(--sf-radius-sm);
-  background: rgba(255, 255, 255, 0.45);
+  background: #fff;
   color: var(--sf-text);
   padding: 0.72rem 0.9rem;
   font-size: 14px;
@@ -120,9 +119,9 @@ body {
 }
 
 .sf-input:focus {
-  border-color: var(--sf-accent);
-  background: rgba(255, 255, 255, 0.82);
-  box-shadow: 0 0 0 4px rgba(223, 242, 71, 0.22);
+  border-color: var(--sf-shell);
+  background: #fff;
+  box-shadow: 0 0 0 4px rgba(223, 242, 71, 0.35);
 }
 
 .sf-input::placeholder {
@@ -134,7 +133,7 @@ body {
   align-items: center;
   justify-content: center;
   gap: 0.4rem;
-  border-radius: var(--sf-radius-sm);
+  border-radius: 9999px;
   border: 1px solid transparent;
   padding: 0.62rem 1rem;
   font-size: 13.5px;
@@ -164,13 +163,13 @@ body {
 }
 
 .sf-btn-secondary {
-  background: rgba(255, 255, 255, 0.55);
+  background: #fff;
   color: var(--sf-text);
   border-color: var(--sf-border);
 }
 
 .sf-btn-secondary:hover:not(:disabled) {
-  background: rgba(255, 255, 255, 0.9);
+  background: var(--sf-surface-muted);
   border-color: var(--sf-border-strong);
 }
 
@@ -181,7 +180,7 @@ body {
 }
 
 .sf-btn-ghost:hover:not(:disabled) {
-  background: rgba(255, 255, 255, 0.08);
+  background: var(--sf-surface-muted);
   color: var(--sf-text);
 }
 
@@ -213,14 +212,14 @@ body {
   align-items: center;
   gap: 0.25rem;
   border-radius: 9999px;
-  padding: 0.15rem 0.55rem;
+  padding: 0.2rem 0.65rem;
   font-size: 12px;
   font-weight: 500;
   line-height: 1.3;
 }
 
 .sf-badge-neutral {
-  background: rgba(255, 255, 255, 0.6);
+  background: var(--sf-surface-muted);
   color: var(--sf-text-muted);
   border: 1px solid var(--sf-border);
 }
@@ -235,7 +234,22 @@ body {
   color: var(--sf-pending);
 }
 
+.sf-badge-attention {
+  background: var(--sf-attention-soft);
+  color: var(--sf-attention);
+}
+
 .sf-badge-accent {
   background: var(--sf-accent-soft);
   color: var(--sf-accent-strong);
+}
+
+.sf-link {
+  color: var(--sf-link);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.sf-link:hover {
+  text-decoration: underline;
 }

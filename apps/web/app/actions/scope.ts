@@ -359,6 +359,7 @@ export const submitScopeChangeRequest = async (formData: FormData) => {
   const orgId = String(formData.get("organization_id") || "")
   const projectId = String(formData.get("project_id") || "")
   const summary = String(formData.get("summary") || "").trim()
+  const priceRaw = String(formData.get("proposed_price") || "").trim()
   const lines = parseChangeLines(formData)
 
   if (!summary) {
@@ -367,6 +368,11 @@ export const submitScopeChangeRequest = async (formData: FormData) => {
 
   if (lines.length === 0) {
     return { error: "Add at least one change line with a title." }
+  }
+
+  const proposedPrice = priceRaw === "" ? null : Number(priceRaw)
+  if (priceRaw !== "" && Number.isNaN(proposedPrice)) {
+    return { error: "Proposed price must be a number." }
   }
 
   const { supabase, user, error } = await assertOwner(orgId)
@@ -380,6 +386,7 @@ export const submitScopeChangeRequest = async (formData: FormData) => {
       organization_id: orgId,
       project_id: projectId,
       summary,
+      proposed_price: proposedPrice,
       status: "submitted",
       created_by: user.id,
     })
@@ -408,4 +415,198 @@ export const submitScopeChangeRequest = async (formData: FormData) => {
 
   revalidateProject(orgId, projectId)
   return { error: null, changeRequestId: request.id }
+}
+
+export const updateScopeChangeRequest = async (formData: FormData) => {
+  const orgId = String(formData.get("organization_id") || "")
+  const projectId = String(formData.get("project_id") || "")
+  const requestId = String(formData.get("change_request_id") || "")
+  const summary = String(formData.get("summary") || "").trim()
+  const priceRaw = String(formData.get("proposed_price") || "").trim()
+  const lines = parseChangeLines(formData)
+
+  if (!requestId) return { error: "Missing change request." }
+  if (!summary) return { error: "Add a short description of the requested change." }
+  if (lines.length === 0) return { error: "Add at least one change line with a title." }
+
+  const proposedPrice = priceRaw === "" ? null : Number(priceRaw)
+  if (priceRaw !== "" && Number.isNaN(proposedPrice)) {
+    return { error: "Proposed price must be a number." }
+  }
+
+  const { supabase, user, error } = await assertOwner(orgId)
+  if (error || !user) return { error: error || "Not signed in." }
+
+  const { data: existing } = await supabase
+    .from("scope_change_requests")
+    .select("id, status")
+    .eq("id", requestId)
+    .eq("project_id", projectId)
+    .eq("organization_id", orgId)
+    .maybeSingle()
+
+  if (!existing) return { error: "Change request not found." }
+  if (!["submitted", "revisions_requested"].includes(existing.status)) {
+    return { error: "Only submitted or revise-requested items can be edited." }
+  }
+
+  const { error: updateError } = await supabase
+    .from("scope_change_requests")
+    .update({
+      summary,
+      proposed_price: proposedPrice,
+      status: "submitted",
+      decision_reason: null,
+      decided_by: null,
+      decided_at: null,
+      updated_at: new Date().toISOString(),
+    })
+    .eq("id", requestId)
+    .eq("organization_id", orgId)
+
+  if (updateError) return { error: updateError.message }
+
+  const { error: deleteError } = await supabase
+    .from("scope_change_request_lines")
+    .delete()
+    .eq("scope_change_request_id", requestId)
+    .eq("organization_id", orgId)
+
+  if (deleteError) return { error: deleteError.message }
+
+  const { error: linesError } = await supabase
+    .from("scope_change_request_lines")
+    .insert(
+      lines.map((line) => ({
+        organization_id: orgId,
+        scope_change_request_id: requestId,
+        title: line.title,
+        notes: line.notes,
+        sort_order: line.sort_order,
+      }))
+    )
+
+  if (linesError) return { error: linesError.message }
+
+  revalidateProject(orgId, projectId)
+  return { error: null }
+}
+
+export const decideScopeChangeRequest = async (formData: FormData) => {
+  const orgId = String(formData.get("organization_id") || "")
+  const projectId = String(formData.get("project_id") || "")
+  const requestId = String(formData.get("change_request_id") || "")
+  const decision = String(formData.get("decision") || "").trim()
+  const reason = String(formData.get("decision_reason") || "").trim()
+
+  if (!requestId) return { error: "Missing change request." }
+  if (!["approved", "rejected", "revisions_requested"].includes(decision)) {
+    return { error: "Invalid decision." }
+  }
+  if ((decision === "rejected" || decision === "revisions_requested") && !reason) {
+    return { error: "Write a reason for reject or ask to revise." }
+  }
+
+  const { supabase, user, error } = await assertOwner(orgId)
+  if (error || !user) return { error: error || "Not signed in." }
+
+  const { data: request } = await supabase
+    .from("scope_change_requests")
+    .select("id, status, summary, proposed_price")
+    .eq("id", requestId)
+    .eq("project_id", projectId)
+    .eq("organization_id", orgId)
+    .maybeSingle()
+
+  if (!request) return { error: "Change request not found." }
+  if (!["submitted", "revisions_requested"].includes(request.status)) {
+    return { error: "This request is already decided." }
+  }
+
+  if (decision === "approved") {
+    const { data: changeLines } = await supabase
+      .from("scope_change_request_lines")
+      .select("title, notes, sort_order")
+      .eq("scope_change_request_id", requestId)
+      .eq("organization_id", orgId)
+      .order("sort_order", { ascending: true })
+
+    if (!changeLines?.length) {
+      return { error: "Approved request needs at least one line." }
+    }
+
+    const { data: existingScope } = await supabase
+      .from("scope_documents")
+      .select("id, summary")
+      .eq("project_id", projectId)
+      .eq("organization_id", orgId)
+      .maybeSingle()
+
+    let currentLines: ScopeLine[] = []
+    if (existingScope?.id) {
+      const { data: existingLines } = await supabase
+        .from("scope_deliverables")
+        .select("title, notes, sort_order")
+        .eq("scope_document_id", existingScope.id)
+        .eq("organization_id", orgId)
+        .order("sort_order", { ascending: true })
+
+      currentLines = (existingLines || []).map((line, index) => ({
+        title: line.title,
+        notes: line.notes,
+        sort_order: index,
+      }))
+    }
+
+    const nextSummary = existingScope?.summary
+      ? (existingScope.summary + "\n\nApproved change: " + request.summary).trim()
+      : request.summary
+
+    const mergedLines = [
+      ...currentLines,
+      ...changeLines.map((line) => ({
+        title: line.title,
+        notes: line.notes,
+        sort_order: 0,
+      })),
+    ].map((line, index) => ({ ...line, sort_order: index }))
+
+    const applied = await upsertCurrentScope({
+      supabase,
+      userId: user.id,
+      orgId,
+      projectId,
+      summary: nextSummary,
+      lines: mergedLines,
+    })
+
+    if (applied.error) return { error: applied.error }
+
+    if (request.proposed_price != null) {
+      const { error: priceError } = await supabase
+        .from("projects")
+        .update({ commercial_value: request.proposed_price })
+        .eq("id", projectId)
+        .eq("organization_id", orgId)
+
+      if (priceError) return { error: priceError.message }
+    }
+  }
+
+  const { error: decideError } = await supabase
+    .from("scope_change_requests")
+    .update({
+      status: decision,
+      decision_reason: reason || null,
+      decided_by: user.id,
+      decided_at: new Date().toISOString(),
+      updated_at: new Date().toISOString(),
+    })
+    .eq("id", requestId)
+    .eq("organization_id", orgId)
+
+  if (decideError) return { error: decideError.message }
+
+  revalidateProject(orgId, projectId)
+  return { error: null }
 }

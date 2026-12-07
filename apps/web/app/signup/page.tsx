@@ -26,7 +26,7 @@ const SignUpPage = () => {
         </div>
         <p className="mt-5 text-[13.5px] text-sf-text-muted">
           Have an account?{" "}
-          <Link className="font-semibold text-sf-accent" href="/login">
+          <Link className="sf-link" href="/login">
             Sign in
           </Link>
         </p>

@@ -26,7 +26,7 @@ const LoginPage = () => {
         </div>
         <p className="mt-5 text-[13.5px] text-sf-text-muted">
           No account?{" "}
-          <Link className="font-semibold text-sf-accent" href="/signup">
+          <Link className="sf-link" href="/signup">
             Create one
           </Link>
         </p>
