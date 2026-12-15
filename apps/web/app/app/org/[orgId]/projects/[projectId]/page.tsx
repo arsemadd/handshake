@@ -6,6 +6,7 @@ import {
   ChangeRequestPanel,
   type ChangeRequestItem,
 } from "@/components/change-request-panel"
+import { ProjectPortalLinks } from "@/components/project-portal-links"
 import { Alert } from "@/components/ui/alert"
 import { PageHeader } from "@/components/ui/page-header"
 import { requireOrgAccess } from "@/lib/org"
@@ -40,6 +41,7 @@ const ProjectDetailPage = async ({ params }: PageProps) => {
     { data: scopeDoc, error: scopeError },
     { data: versions },
     { data: changeRequests, error: changeRequestsError },
+    { data: portalTokens, error: portalTokensError },
   ] = await Promise.all([
     supabase
       .from("clients")
@@ -63,6 +65,12 @@ const ProjectDetailPage = async ({ params }: PageProps) => {
       .select(
         "id, summary, status, proposed_price, decision_reason, created_at, scope_change_request_lines(id, title, notes, sort_order)"
       )
+      .eq("project_id", projectId)
+      .eq("organization_id", orgId)
+      .order("created_at", { ascending: false }),
+    supabase
+      .from("client_portal_tokens")
+      .select("id, created_at, revoked_at")
       .eq("project_id", projectId)
       .eq("organization_id", orgId)
       .order("created_at", { ascending: false }),
@@ -95,9 +103,14 @@ const ProjectDetailPage = async ({ params }: PageProps) => {
   const missingTables =
     scopeError?.message?.toLowerCase().includes("does not exist") ||
     scopeError?.code === "42P01"
+  const changeRequestErrorText = changeRequestsError?.message?.toLowerCase() || ""
   const missingChangeRequestsTables =
-    changeRequestsError?.message?.toLowerCase().includes("does not exist") ||
-    changeRequestsError?.code === "42P01"
+    changeRequestErrorText.includes("does not exist") ||
+    changeRequestErrorText.includes("proposed_price") ||
+    changeRequestErrorText.includes("decision_reason") ||
+    changeRequestErrorText.includes("column") ||
+    changeRequestsError?.code === "42P01" ||
+    changeRequestsError?.code === "42703"
 
   const requestItems: ChangeRequestItem[] = (changeRequests || []).map(
     (request) => {
@@ -250,10 +263,20 @@ const ProjectDetailPage = async ({ params }: PageProps) => {
             </p>
 
             {missingChangeRequestsTables ? (
-              <Alert tone="warn" title="Run Day 8–9 migrations">
-                Run <code>supabase/migrations/20261205_change_requests.sql</code> then{" "}
-                <code>20261207_change_request_decisions.sql</code> in the Supabase SQL
-                Editor, then refresh.
+              <Alert tone="warn" title="Database not ready for change requests">
+                Open Supabase → SQL Editor and run these two files in order, then
+                refresh this page:{" "}
+                <code>supabase/migrations/20261205_change_requests.sql</code> then{" "}
+                <code>supabase/migrations/20261207_change_request_decisions.sql</code>
+                {changeRequestsError?.message ? (
+                  <span className="mt-2 block text-[12.5px]">
+                    Error: {changeRequestsError.message}
+                  </span>
+                ) : null}
+              </Alert>
+            ) : changeRequestsError ? (
+              <Alert tone="warn" title="Could not load change requests">
+                {changeRequestsError.message}
               </Alert>
             ) : (
               <ChangeRequestPanel
@@ -286,6 +309,24 @@ const ProjectDetailPage = async ({ params }: PageProps) => {
               endDate={project.end_date}
               canEdit={canEdit}
             />
+          </div>
+
+          <div className="sf-card px-5 py-5">
+            {portalTokensError?.message?.toLowerCase().includes("does not exist") ||
+            portalTokensError?.code === "42P01" ? (
+              <p className="text-[13px] text-sf-pending">
+                Run <code>20261207_client_portal.sql</code> to enable client portal
+                links.
+              </p>
+            ) : (
+              <ProjectPortalLinks
+                organizationId={orgId}
+                projectId={projectId}
+                hasClient={Boolean(project.client_id)}
+                canManage={canEdit}
+                tokens={portalTokens || []}
+              />
+            )}
           </div>
 
           <div className="sf-card px-5 py-5">

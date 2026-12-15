@@ -311,9 +311,23 @@ export const ChangeRequestPanel = ({
       ) : null}
 
       <div className="flex flex-col gap-3">
-        <p className="text-[13px] font-semibold text-sf-text">Request queue</p>
+        <div>
+          <p className="text-[13px] font-semibold text-sf-text">Request queue</p>
+          <p className="mt-1 text-[12.5px] text-sf-text-muted">
+            Approve / Reject appear on each open request after you submit one above.
+          </p>
+        </div>
         {requests.length === 0 ? (
-          <p className="text-[13px] text-sf-text-soft">No change requests yet.</p>
+          <div className="rounded-[16px] border border-dashed border-sf-border-strong bg-sf-surface-muted px-4 py-5">
+            <p className="text-[14px] font-semibold text-sf-text">
+              Nothing to approve yet
+            </p>
+            <p className="mt-1 text-[13px] text-sf-text-muted">
+              Fill the form above (description + at least one line + optional proposed
+              price), click <span className="font-semibold">Submit change request</span>,
+              then use Approve / Reject on the card that appears here.
+            </p>
+          </div>
         ) : (
           requests.map((request) => {
             const editable =
@@ -322,7 +336,11 @@ export const ChangeRequestPanel = ({
             return (
               <article
                 key={request.id}
-                className="rounded-[16px] border border-sf-border bg-white px-4 py-4"
+                className={
+                  editable
+                    ? "rounded-[16px] border-2 border-sf-shell bg-white px-4 py-4 shadow-[0_8px_24px_rgba(23,23,23,0.06)]"
+                    : "rounded-[16px] border border-sf-border bg-white px-4 py-4"
+                }
               >
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <span className={statusBadge(request.status)}>
@@ -359,7 +377,10 @@ export const ChangeRequestPanel = ({
                 ) : null}
 
                 {editable ? (
-                  <div className="mt-4 flex flex-col gap-3 border-t border-sf-border pt-4">
+                  <div className="mt-4 flex flex-col gap-3 rounded-[14px] border border-sf-accent bg-sf-accent-soft/60 p-4">
+                    <p className="text-[13px] font-semibold text-sf-text">
+                      Decide this request
+                    </p>
                     <label className="sf-label">
                       Decision reason
                       <textarea
@@ -372,14 +393,14 @@ export const ChangeRequestPanel = ({
                         }
                         rows={2}
                         className="sf-input"
-                        placeholder="Required for reject or ask to revise"
+                        placeholder="Required for reject or ask to revise. Optional for approve."
                         aria-label={`Decision reason for ${request.id}`}
                       />
                     </label>
                     <div className="flex flex-wrap gap-2">
                       <button
                         type="button"
-                        className="sf-btn sf-btn-primary text-[12px]"
+                        className="sf-btn sf-btn-primary"
                         disabled={pending}
                         onClick={() => handleDecide(request.id, "approved")}
                       >
@@ -387,7 +408,7 @@ export const ChangeRequestPanel = ({
                       </button>
                       <button
                         type="button"
-                        className="sf-btn sf-btn-secondary text-[12px]"
+                        className="sf-btn sf-btn-secondary"
                         disabled={pending}
                         onClick={() =>
                           handleDecide(request.id, "revisions_requested")
@@ -397,7 +418,7 @@ export const ChangeRequestPanel = ({
                       </button>
                       <button
                         type="button"
-                        className="sf-btn sf-btn-secondary text-[12px]"
+                        className="sf-btn sf-btn-secondary"
                         disabled={pending}
                         onClick={() => handleDecide(request.id, "rejected")}
                       >
@@ -405,7 +426,7 @@ export const ChangeRequestPanel = ({
                       </button>
                       <button
                         type="button"
-                        className="sf-btn sf-btn-ghost text-[12px]"
+                        className="sf-btn sf-btn-ghost"
                         disabled={pending}
                         onClick={() => handleStartEdit(request)}
                       >
@@ -413,7 +434,11 @@ export const ChangeRequestPanel = ({
                       </button>
                     </div>
                   </div>
-                ) : null}
+                ) : (
+                  <p className="mt-4 text-[12.5px] text-sf-text-soft">
+                    This request is already decided, so Approve / Reject are hidden.
+                  </p>
+                )}
               </article>
             )
           })

@@ -44,21 +44,68 @@ export const createClientRecord = async (formData: FormData) => {
     return { error: error || "Not signed in." }
   }
 
-  const { error: insertError } = await supabase.from("clients").insert({
-    organization_id: orgId,
-    name,
-    email,
-    phone,
-    notes,
-    created_by: user.id,
-  })
+  const { data: created, error: insertError } = await supabase
+    .from("clients")
+    .insert({
+      organization_id: orgId,
+      name,
+      email,
+      phone,
+      notes,
+      created_by: user.id,
+    })
+    .select("id")
+    .single()
 
-  if (insertError) {
-    return { error: insertError.message }
+  if (insertError || !created) {
+    return { error: insertError?.message || "Could not create client." }
   }
 
   revalidatePath(`/app/org/${orgId}/clients`)
+  revalidatePath(`/app/org/${orgId}/clients/${created.id}`)
   revalidatePath(`/app/org/${orgId}`)
+  return { error: null, clientId: created.id }
+}
+
+export const updateClientRecord = async (formData: FormData) => {
+  const orgId = String(formData.get("organization_id") || "")
+  const clientId = String(formData.get("client_id") || "")
+  const name = String(formData.get("name") || "").trim()
+  const email = String(formData.get("email") || "").trim() || null
+  const phone = String(formData.get("phone") || "").trim() || null
+  const notes = String(formData.get("notes") || "").trim() || null
+
+  if (!clientId) {
+    return { error: "Missing client." }
+  }
+
+  if (name.length < 2) {
+    return { error: "Client name is required." }
+  }
+
+  const { supabase, user, error } = await assertMember(orgId)
+  if (error || !user) {
+    return { error: error || "Not signed in." }
+  }
+
+  const { error: updateError } = await supabase
+    .from("clients")
+    .update({
+      name,
+      email,
+      phone,
+      notes,
+    })
+    .eq("id", clientId)
+    .eq("organization_id", orgId)
+
+  if (updateError) {
+    return { error: updateError.message }
+  }
+
+  revalidatePath(`/app/org/${orgId}/clients`)
+  revalidatePath(`/app/org/${orgId}/clients/${clientId}`)
+  revalidatePath(`/app/org/${orgId}/projects`)
   return { error: null }
 }
 

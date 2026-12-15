@@ -15,8 +15,8 @@ Working calendar: `sprint/CALENDAR.md` (not the long original plan).
 | 6 | 2026-12-04 | Done | One-plan pricing hypothesis + UI redesign pass | `company/PRICING_HYPOTHESIS.md`; shell redesign inspired by reference | Day 7 flex or extra polish |
 | 7 | 2026-12-07 | Done | UI polish for scope agreement + version history (readable snapshot, line cards, version links) | BaselineScopeForm + project/version pages | Continue only if issues appear |
 | 8 | | Done | Change-request create/submit workflow (owner submits request + proposed changes) | 20261205_change_requests.sql; `submitScopeChangeRequest`; `ChangeRequestForm` | Day 9: approval / reject / revise rules |
-| 9 | 2026-12-07 | Done | Approval rules + owner decide UI; light SaaS shell; polished project/client profiles | prd-change-requests; ChangeRequestPanel; D-016 | Day 10 client login + secure guest link |
-| 10 | | Not started | Client view | | |
+| 9 | 2026-12-07 | Done | Approval rules + owner decide UI; Habesha approve verified | prd-change-requests; ChangeRequestPanel; D-016 | Day 10 client view |
+| 10 | 2026-12-07 | Done | Client portal: secret link + invited email can decide; Habesha verified | /portal; D-017; portal hash fix | Day 11: lock totals / block unapproved money changes |
 | 11 | | Not started | CEO payment fight + lock totals | | |
 | 12 | | Not started | Milestones | | |
 | 13 | | Not started | Invoice + payment records | | |
@@ -50,3 +50,4 @@ Working calendar: `sprint/CALENDAR.md` (not the long original plan).
 - We build and deploy from week 1.
 - AI / RAG is week 3, while the core app already exists.
 - Marketing, pricing, and sales are week 4, on a live product.
+

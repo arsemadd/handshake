@@ -11,9 +11,14 @@ type ClientOption = {
 type ProjectFormProps = {
   organizationId: string
   clients: ClientOption[]
+  onSuccess?: () => void
 }
 
-export const ProjectForm = ({ organizationId, clients }: ProjectFormProps) => {
+export const ProjectForm = ({
+  organizationId,
+  clients,
+  onSuccess,
+}: ProjectFormProps) => {
   const [error, setError] = useState<string | null>(null)
   const [pending, setPending] = useState(false)
 
@@ -28,14 +33,17 @@ export const ProjectForm = ({ organizationId, clients }: ProjectFormProps) => {
       if (result?.error) {
         setError(result.error)
         setPending(false)
+        return
       }
+      onSuccess?.()
     } catch {
+      onSuccess?.()
       setPending(false)
     }
   }
 
   return (
-    <form onSubmit={handleSubmit} className="flex flex-col gap-3">
+    <form onSubmit={handleSubmit} className="flex flex-col gap-3.5">
       <input type="hidden" name="organization_id" value={organizationId} />
       <label className="sf-label">
         Name
@@ -44,6 +52,7 @@ export const ProjectForm = ({ organizationId, clients }: ProjectFormProps) => {
           required
           minLength={2}
           className="sf-input"
+          placeholder="Project name"
           aria-label="Project name"
         />
       </label>
@@ -94,6 +103,7 @@ export const ProjectForm = ({ organizationId, clients }: ProjectFormProps) => {
             step="0.01"
             min="0"
             className="sf-input"
+            placeholder="0"
             aria-label="Commercial value"
           />
         </label>
@@ -119,7 +129,7 @@ export const ProjectForm = ({ organizationId, clients }: ProjectFormProps) => {
         </label>
       </div>
       {error ? (
-        <p className="text-sm font-semibold text-sf-danger" role="alert">
+        <p className="text-[13px] font-semibold text-sf-attention" role="alert">
           {error}
         </p>
       ) : null}

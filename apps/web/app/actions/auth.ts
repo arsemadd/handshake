@@ -3,9 +3,16 @@
 import { redirect } from "next/navigation"
 import { createClient } from "@/lib/supabase/server"
 
+const safeNextPath = (value: FormDataEntryValue | null) => {
+  const next = String(value || "").trim()
+  if (next.startsWith("/") && !next.startsWith("//")) return next
+  return "/app"
+}
+
 export const signUp = async (formData: FormData) => {
   const email = String(formData.get("email") || "").trim()
   const password = String(formData.get("password") || "")
+  const next = safeNextPath(formData.get("next"))
   const supabase = await createClient()
 
   const { error } = await supabase.auth.signUp({
@@ -17,12 +24,13 @@ export const signUp = async (formData: FormData) => {
     return { error: error.message }
   }
 
-  redirect("/app")
+  redirect(next)
 }
 
 export const signIn = async (formData: FormData) => {
   const email = String(formData.get("email") || "").trim()
   const password = String(formData.get("password") || "")
+  const next = safeNextPath(formData.get("next"))
   const supabase = await createClient()
 
   const { error } = await supabase.auth.signInWithPassword({
@@ -34,7 +42,7 @@ export const signIn = async (formData: FormData) => {
     return { error: error.message }
   }
 
-  redirect("/app")
+  redirect(next)
 }
 
 export const signOut = async () => {

@@ -7,9 +7,14 @@ type AuthAction = (formData: FormData) => Promise<{ error: string } | void>
 type AuthFormProps = {
   action: AuthAction
   submitLabel: string
+  nextPath?: string
 }
 
-export const AuthForm = ({ action, submitLabel }: AuthFormProps) => {
+export const AuthForm = ({
+  action,
+  submitLabel,
+  nextPath,
+}: AuthFormProps) => {
   const [error, setError] = useState<string | null>(null)
   const [pending, setPending] = useState(false)
 
@@ -27,6 +32,7 @@ export const AuthForm = ({ action, submitLabel }: AuthFormProps) => {
 
   return (
     <form onSubmit={handleSubmit} className="flex flex-col gap-4">
+      {nextPath ? <input type="hidden" name="next" value={nextPath} /> : null}
       <label className="sf-label">
         Email
         <input
