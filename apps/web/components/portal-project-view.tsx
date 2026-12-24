@@ -2,20 +2,35 @@
 
 import { useState } from "react"
 import { useRouter } from "next/navigation"
+import { decidePortalMilestone } from "@/app/actions/milestones"
 import { decidePortalChangeRequest } from "@/app/actions/portal"
 import type { PortalProjectPayload } from "@/lib/portal"
+
+type PortalFinanceSummary = {
+  currency: string
+  agreed_price: number | null
+  invoiced: number
+  paid: number
+  outstanding: number
+  overdue: number
+}
 
 type PortalProjectViewProps = {
   payload: PortalProjectPayload
   mode: "token" | "session"
   token?: string
   lockedEmail?: string
+  finance?: PortalFinanceSummary | null
 }
 
 const statusBadge = (status: string) => {
-  if (status === "approved") return "sf-badge sf-badge-success"
+  if (status === "approved" || status === "accepted") {
+    return "sf-badge sf-badge-success"
+  }
   if (status === "rejected") return "sf-badge sf-badge-attention"
-  if (status === "revisions_requested") return "sf-badge sf-badge-pending"
+  if (status === "revisions_requested" || status === "in_review") {
+    return "sf-badge sf-badge-pending"
+  }
   return "sf-badge sf-badge-neutral"
 }
 
@@ -24,15 +39,25 @@ export const PortalProjectView = ({
   mode,
   token,
   lockedEmail,
+  finance,
 }: PortalProjectViewProps) => {
   const router = useRouter()
   const [email, setEmail] = useState(lockedEmail || "")
   const [reasonById, setReasonById] = useState<Record<string, string>>({})
+  const [milestoneReasonById, setMilestoneReasonById] = useState<
+    Record<string, string>
+  >({})
   const [error, setError] = useState<string | null>(null)
   const [message, setMessage] = useState<string | null>(null)
   const [pending, setPending] = useState(false)
 
-  const { project, client, scope, change_requests: requests } = payload
+  const {
+    project,
+    client,
+    scope,
+    change_requests: requests,
+    milestones = [],
+  } = payload
   const timeline =
     [project.start_date, project.end_date].filter(Boolean).join(" → ") ||
     "No dates yet"
@@ -43,6 +68,16 @@ export const PortalProjectView = ({
   ) => {
     setError(null)
     setMessage(null)
+
+    const reason = (reasonById[requestId] || "").trim()
+    if (
+      (decision === "rejected" || decision === "revisions_requested") &&
+      !reason
+    ) {
+      setError("Please provide a reason before reject or ask to revise.")
+      return
+    }
+
     setPending(true)
 
     const formData = new FormData()
@@ -50,7 +85,7 @@ export const PortalProjectView = ({
     formData.set("project_id", project.id)
     formData.set("change_request_id", requestId)
     formData.set("decision", decision)
-    formData.set("decision_reason", reasonById[requestId] || "")
+    formData.set("decision_reason", reason)
     formData.set("email", lockedEmail || email)
 
     const result = await decidePortalChangeRequest(formData)
@@ -67,6 +102,41 @@ export const PortalProjectView = ({
           ? "Rejected."
           : "Asked for revisions."
     )
+    setPending(false)
+    router.refresh()
+  }
+
+  const handleMilestoneDecide = async (
+    milestoneId: string,
+    decision: "accepted" | "rejected"
+  ) => {
+    setError(null)
+    setMessage(null)
+
+    const reason = (milestoneReasonById[milestoneId] || "").trim()
+    if (decision === "rejected" && !reason) {
+      setError("Please provide a reason before rejecting this milestone.")
+      return
+    }
+
+    setPending(true)
+
+    const formData = new FormData()
+    if (token) formData.set("token", token)
+    formData.set("project_id", project.id)
+    formData.set("milestone_id", milestoneId)
+    formData.set("decision", decision)
+    formData.set("decision_reason", reason)
+    formData.set("email", lockedEmail || email)
+
+    const result = await decidePortalMilestone(formData)
+    if (result.error) {
+      setError(result.error)
+      setPending(false)
+      return
+    }
+
+    setMessage(decision === "accepted" ? "Milestone accepted." : "Milestone rejected.")
     setPending(false)
     router.refresh()
   }
@@ -88,7 +158,7 @@ export const PortalProjectView = ({
           <div className="mt-4 grid gap-3 sm:grid-cols-3">
             <div className="rounded-[16px] border border-sf-border bg-white/80 px-4 py-3">
               <p className="text-[11px] font-medium uppercase tracking-[0.12em] text-sf-text-soft">
-                Price
+                Agreed price
               </p>
               <p className="mt-1 text-[14px] font-semibold text-sf-text">
                 {project.commercial_value != null
@@ -113,6 +183,34 @@ export const PortalProjectView = ({
               </p>
             </div>
           </div>
+          {finance ? (
+            <div className="mt-3 grid gap-3 sm:grid-cols-3">
+              <div className="rounded-[16px] border border-sf-border bg-white/80 px-4 py-3">
+                <p className="text-[11px] font-medium uppercase tracking-[0.12em] text-sf-text-soft">
+                  Invoiced
+                </p>
+                <p className="mt-1 text-[14px] font-semibold text-sf-text">
+                  {finance.currency} {finance.invoiced}
+                </p>
+              </div>
+              <div className="rounded-[16px] border border-sf-border bg-white/80 px-4 py-3">
+                <p className="text-[11px] font-medium uppercase tracking-[0.12em] text-sf-text-soft">
+                  Paid
+                </p>
+                <p className="mt-1 text-[14px] font-semibold text-sf-text">
+                  {finance.currency} {finance.paid}
+                </p>
+              </div>
+              <div className="rounded-[16px] border border-sf-border bg-white/80 px-4 py-3">
+                <p className="text-[11px] font-medium uppercase tracking-[0.12em] text-sf-text-soft">
+                  Outstanding
+                </p>
+                <p className="mt-1 text-[14px] font-semibold text-sf-text">
+                  {finance.currency} {finance.outstanding}
+                </p>
+              </div>
+            </div>
+          ) : null}
         </div>
       </section>
 
@@ -145,14 +243,9 @@ export const PortalProjectView = ({
         )}
       </section>
 
-      <section className="sf-card px-5 py-5">
-        <h2 className="text-[16px] font-semibold text-sf-text">Change requests</h2>
-        <p className="mt-1 mb-4 text-[13px] text-sf-text-muted">
-          Full history. Open items need an invited email to decide.
-        </p>
-
-        {mode === "token" ? (
-          <label className="sf-label mb-4 max-w-md">
+      {mode === "token" ? (
+        <section className="sf-card px-5 py-5">
+          <label className="sf-label max-w-md">
             Your invited email
             <input
               value={email}
@@ -163,22 +256,141 @@ export const PortalProjectView = ({
               aria-label="Invited email"
             />
           </label>
-        ) : (
-          <p className="mb-4 rounded-[14px] bg-sf-surface-muted px-3 py-2 text-[13px] text-sf-text-muted">
-            Signed in as <span className="font-semibold text-sf-text">{lockedEmail}</span>
+          <p className="mt-2 text-[12.5px] text-sf-text-soft">
+            Required for change-request and milestone decisions.
           </p>
-        )}
+        </section>
+      ) : (
+        <p className="rounded-[14px] bg-white px-4 py-3 text-[13px] text-sf-text-muted shadow-[var(--sf-shadow-float)]">
+          Signed in as <span className="font-semibold text-sf-text">{lockedEmail}</span>
+        </p>
+      )}
 
-        {error ? (
-          <p className="mb-3 text-[13px] font-semibold text-sf-attention" role="alert">
-            {error}
-          </p>
-        ) : null}
-        {message ? (
-          <p className="mb-3 text-[13px] font-medium text-sf-success" role="status">
-            {message}
-          </p>
-        ) : null}
+      {error ? (
+        <p className="text-[13px] font-semibold text-sf-attention" role="alert">
+          {error}
+        </p>
+      ) : null}
+      {message ? (
+        <p className="text-[13px] font-medium text-sf-success" role="status">
+          {message}
+        </p>
+      ) : null}
+
+      <section className="sf-card px-5 py-5">
+        <h2 className="text-[16px] font-semibold text-sf-text">Milestones</h2>
+        <p className="mt-1 mb-4 text-[13px] text-sf-text-muted">
+          Accept or reject delivery items that are in review.
+        </p>
+        {milestones.length === 0 ? (
+          <p className="text-[13px] text-sf-text-soft">No milestones yet.</p>
+        ) : (
+          <div className="flex flex-col gap-3">
+            {milestones.map((milestone) => {
+              const open = milestone.status === "in_review"
+              return (
+                <article
+                  key={milestone.id}
+                  className={
+                    open
+                      ? "rounded-[16px] border-2 border-sf-shell bg-white px-4 py-4"
+                      : "rounded-[16px] border border-sf-border bg-white px-4 py-4"
+                  }
+                >
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <span className={statusBadge(milestone.status)}>
+                      {milestone.status.replaceAll("_", " ")}
+                    </span>
+                    <span className="text-[12px] text-sf-text-soft">
+                      {milestone.due_date
+                        ? `Due ${new Date(milestone.due_date).toLocaleDateString()}`
+                        : "No due date"}
+                    </span>
+                  </div>
+                  <p className="mt-3 text-[15px] font-semibold text-sf-text">
+                    {milestone.title}
+                  </p>
+                  {milestone.notes ? (
+                    <p className="mt-1 text-[13px] text-sf-text-muted">
+                      {milestone.notes}
+                    </p>
+                  ) : null}
+                  {milestone.deliverable_title ? (
+                    <p className="mt-2 text-[12.5px] text-sf-text-soft">
+                      Linked deliverable: {milestone.deliverable_title}
+                    </p>
+                  ) : null}
+                  {milestone.decision_reason ? (
+                    <p className="mt-3 rounded-[12px] bg-sf-surface-muted px-3 py-2 text-[12.5px] text-sf-text-muted">
+                      Reason: {milestone.decision_reason}
+                    </p>
+                  ) : null}
+                  {open ? (
+                    <div className="mt-4 flex flex-col gap-3 rounded-[14px] border border-sf-accent bg-sf-accent-soft/60 p-4">
+                      <p className="text-[13px] font-semibold text-sf-text">
+                        Decide this milestone
+                      </p>
+                      <label className="sf-label">
+                        Decision reason
+                        <textarea
+                          value={milestoneReasonById[milestone.id] || ""}
+                          onChange={(event) =>
+                            setMilestoneReasonById((prev) => ({
+                              ...prev,
+                              [milestone.id]: event.target.value,
+                            }))
+                          }
+                          rows={2}
+                          className="sf-input"
+                          placeholder="Required for reject"
+                          aria-label={`Milestone decision reason for ${milestone.id}`}
+                          required
+                        />
+                      </label>
+                      {!(milestoneReasonById[milestone.id] || "").trim() ? (
+                        <p className="text-[12.5px] text-sf-text-soft">
+                          Add a reason to enable Reject.
+                        </p>
+                      ) : null}
+                      <div className="flex flex-wrap gap-2">
+                        <button
+                          type="button"
+                          className="sf-btn sf-btn-primary"
+                          disabled={pending}
+                          onClick={() =>
+                            handleMilestoneDecide(milestone.id, "accepted")
+                          }
+                        >
+                          Accept
+                        </button>
+                        <button
+                          type="button"
+                          className="sf-btn sf-btn-secondary"
+                          disabled={
+                            pending ||
+                            !(milestoneReasonById[milestone.id] || "").trim()
+                          }
+                          onClick={() =>
+                            handleMilestoneDecide(milestone.id, "rejected")
+                          }
+                        >
+                          Reject
+                        </button>
+                      </div>
+                    </div>
+                  ) : null}
+                </article>
+              )
+            })}
+          </div>
+        )}
+      </section>
+
+      <section className="sf-card px-5 py-5">
+        <h2 className="text-[16px] font-semibold text-sf-text">Change requests</h2>
+        <p className="mt-1 mb-4 text-[13px] text-sf-text-muted">
+          Full history. Open items need an invited email to decide.
+        </p>
 
         {requests.length === 0 ? (
           <p className="text-[13px] text-sf-text-soft">No change requests yet.</p>

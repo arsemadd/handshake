@@ -165,11 +165,23 @@ export const decidePortalChangeRequest = async (formData: FormData) => {
   const reason = String(formData.get("decision_reason") || "").trim()
 
   const supabase = await createClient()
+  const {
+    data: { user },
+  } = await supabase.auth.getUser()
+
+  if (!user?.email) {
+    return { error: "Sign in to the client portal with an invited email." }
+  }
+
+  const actorEmail = normalizeEmail(user.email)
+  if (email && email !== actorEmail) {
+    return { error: "Signed-in email must match the invited email." }
+  }
 
   if (token) {
     const { data, error } = await supabase.rpc("portal_decide_change_request", {
       p_token: token,
-      p_email: email,
+      p_email: actorEmail,
       p_request_id: requestId,
       p_decision: decision,
       p_reason: reason,
@@ -180,19 +192,6 @@ export const decidePortalChangeRequest = async (formData: FormData) => {
     if (payload?.error) return { error: payload.error }
     revalidatePath(`/portal/t/${token}`)
     return { error: null }
-  }
-
-  const {
-    data: { user },
-  } = await supabase.auth.getUser()
-
-  if (!user?.email) {
-    return { error: "Sign in to the client portal or use a secret link." }
-  }
-
-  const actorEmail = normalizeEmail(user.email)
-  if (email && email !== actorEmail) {
-    return { error: "Signed-in email must match the invited email." }
   }
 
   const { data, error } = await supabase.rpc(

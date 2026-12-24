@@ -7,6 +7,7 @@ import {
   Building2,
   FolderKanban,
   LayoutDashboard,
+  Receipt,
   type LucideIcon,
 } from "lucide-react"
 
@@ -14,6 +15,7 @@ export type NavIconName =
   | "overview"
   | "clients"
   | "projects"
+  | "invoices"
   | "workspaces"
 
 type NavItem = {
@@ -32,6 +34,7 @@ const iconMap: Record<NavIconName, LucideIcon> = {
   overview: LayoutDashboard,
   clients: Building2,
   projects: FolderKanban,
+  invoices: Receipt,
   workspaces: BriefcaseBusiness,
 }
 

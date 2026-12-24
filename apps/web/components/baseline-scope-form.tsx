@@ -3,6 +3,7 @@
 import { useState, type FormEvent } from "react"
 import { useRouter } from "next/navigation"
 import { Plus, Trash2 } from "lucide-react"
+import { draftScopeFromNotes } from "@/app/actions/ai-scope"
 import { saveAsNewScopeVersion, saveBaselineScope } from "@/app/actions/scope"
 
 type Deliverable = {
@@ -35,8 +36,15 @@ export const BaselineScopeForm = ({
       : [{ title: "", notes: "" }]
   )
   const [error, setError] = useState<string | null>(null)
-  const [pending, setPending] = useState<"save" | "version" | null>(null)
+  const [pending, setPending] = useState<"save" | "version" | "draft" | null>(
+    null
+  )
   const [saved, setSaved] = useState<string | null>(null)
+  const [notesDraft, setNotesDraft] = useState("")
+  const [draftNotice, setDraftNotice] = useState<string | null>(null)
+  const [linesBeforeDraft, setLinesBeforeDraft] = useState<Deliverable[] | null>(
+    null
+  )
 
   const handleAddLine = () => {
     setLines((prev) => [...prev, { title: "", notes: "" }])
@@ -87,6 +95,44 @@ export const BaselineScopeForm = ({
     router.refresh()
   }
 
+  const handleDraftFromNotes = async () => {
+    if (!canEdit) return
+    setError(null)
+    setSaved(null)
+    setDraftNotice(null)
+    setPending("draft")
+
+    const formData = new FormData()
+    formData.set("organization_id", organizationId)
+    formData.set("project_id", projectId)
+    formData.set("notes", notesDraft)
+
+    const result = await draftScopeFromNotes(formData)
+    if (result.error || !result.deliverables) {
+      setError(
+        result.error ||
+          "AI could not draft scope. Your saved agreement was not changed."
+      )
+      setPending(null)
+      return
+    }
+
+    setLinesBeforeDraft(lines)
+    setLines(result.deliverables)
+    setDraftNotice(
+      "AI draft loaded into the form. Check every line, then Save. Price and invoices were not changed."
+    )
+    setPending(null)
+  }
+
+  const handleDiscardDraft = () => {
+    if (!linesBeforeDraft) return
+    setLines(linesBeforeDraft)
+    setLinesBeforeDraft(null)
+    setDraftNotice(null)
+    setError(null)
+  }
+
   const handleSaveAsNewVersion = async () => {
     if (!canEdit) return
     setError(null)
@@ -120,6 +166,58 @@ export const BaselineScopeForm = ({
           Link a client on this project before you can save baseline scope.
         </p>
       ) : null}
+
+      <div className="rounded-[16px] border border-sf-border bg-sf-surface-muted px-4 py-4">
+        <p className="text-[13px] font-semibold text-sf-text">
+          Draft deliverables from notes
+        </p>
+        <p className="mt-1 text-[12.5px] text-sf-text-muted">
+          Free local model (Ollama). Suggests title + notes only. A draft can
+          take up to a minute. You must check and save. It cannot change price,
+          invoices, or approvals.
+        </p>
+        <label className="sf-label mt-3">
+          Meeting notes
+          <textarea
+            value={notesDraft}
+            onChange={(event) => setNotesDraft(event.target.value)}
+            rows={4}
+            className="sf-input"
+            placeholder="Paste messy notes. Example: client wants a booking page, Amharic copy, and a contact form."
+            aria-label="Notes for AI scope draft"
+          />
+        </label>
+        <div className="mt-3 flex flex-wrap gap-2">
+          <button
+            type="button"
+            className="sf-btn sf-btn-secondary"
+            disabled={pending !== null}
+            onClick={handleDraftFromNotes}
+          >
+            {pending === "draft" ? "Drafting…" : "Draft from notes"}
+          </button>
+          {linesBeforeDraft ? (
+            <button
+              type="button"
+              className="sf-btn sf-btn-ghost"
+              disabled={pending !== null}
+              onClick={handleDiscardDraft}
+            >
+              Discard draft
+            </button>
+          ) : null}
+        </div>
+        {error ? (
+          <p className="mt-3 text-[13px] font-semibold text-sf-attention" role="alert">
+            {error}
+          </p>
+        ) : null}
+        {draftNotice ? (
+          <p className="mt-3 text-[13px] font-medium text-sf-pending" role="status">
+            {draftNotice}
+          </p>
+        ) : null}
+      </div>
 
       <label className="sf-label">
         Description
@@ -191,6 +289,11 @@ export const BaselineScopeForm = ({
       {error ? (
         <p className="text-[13px] font-semibold text-sf-attention" role="alert">
           {error}
+        </p>
+      ) : null}
+      {draftNotice ? (
+        <p className="text-[13px] font-medium text-sf-pending" role="status">
+          {draftNotice}
         </p>
       ) : null}
       {saved ? (

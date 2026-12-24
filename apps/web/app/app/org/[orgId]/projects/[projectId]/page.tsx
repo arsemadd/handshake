@@ -6,7 +6,12 @@ import {
   ChangeRequestPanel,
   type ChangeRequestItem,
 } from "@/components/change-request-panel"
+import { MilestonesPanel } from "@/components/milestones-panel"
+import { ProjectFinancePanel } from "@/components/project-finance-panel"
 import { ProjectPortalLinks } from "@/components/project-portal-links"
+import { ProjectRagPanel } from "@/components/project-rag-panel"
+import { ProjectSectionNav } from "@/components/project-section-nav"
+import type { ProjectFileItem } from "@/app/actions/rag"
 import { Alert } from "@/components/ui/alert"
 import { PageHeader } from "@/components/ui/page-header"
 import { requireOrgAccess } from "@/lib/org"
@@ -76,21 +81,58 @@ const ProjectDetailPage = async ({ params }: PageProps) => {
       .order("created_at", { ascending: false }),
   ])
 
-  const { data: deliverablesRaw } = scopeDoc
-    ? await supabase
-        .from("scope_deliverables")
-        .select("id, title, notes, sort_order")
-        .eq("scope_document_id", scopeDoc.id)
-        .eq("organization_id", orgId)
-        .order("sort_order", { ascending: true })
-    : {
-        data: [] as {
-          id: string
-          title: string
-          notes: string | null
-          sort_order: number
-        }[],
-      }
+  const [
+    { data: deliverablesRaw },
+    { data: milestones, error: milestonesError },
+    { data: invoices, error: invoicesError },
+    { data: payments },
+    { data: projectFiles, error: projectFilesError },
+  ] = await Promise.all([
+    scopeDoc
+      ? supabase
+          .from("scope_deliverables")
+          .select("id, title, notes, sort_order")
+          .eq("scope_document_id", scopeDoc.id)
+          .eq("organization_id", orgId)
+          .order("sort_order", { ascending: true })
+      : Promise.resolve({
+          data: [] as {
+            id: string
+            title: string
+            notes: string | null
+            sort_order: number
+          }[],
+        }),
+    supabase
+      .from("project_milestones")
+      .select(
+        "id, title, notes, due_date, scope_deliverable_id, status, decision_reason, decided_by_email, created_at"
+      )
+      .eq("project_id", projectId)
+      .eq("organization_id", orgId)
+      .order("due_date", { ascending: true, nullsFirst: false })
+      .order("created_at", { ascending: true }),
+    supabase
+      .from("project_invoices")
+      .select(
+        "id, invoice_number, amount, currency, issue_date, due_date, notes, status, project_id, client_id, created_at"
+      )
+      .eq("project_id", projectId)
+      .eq("organization_id", orgId)
+      .order("created_at", { ascending: false }),
+    supabase
+      .from("project_payments")
+      .select("id, invoice_id, amount, paid_on, method, notes, created_at")
+      .eq("project_id", projectId)
+      .eq("organization_id", orgId)
+      .order("paid_on", { ascending: false }),
+    supabase
+      .from("project_files")
+      .select("id, title, source_kind, original_filename, created_at")
+      .eq("project_id", projectId)
+      .eq("organization_id", orgId)
+      .order("created_at", { ascending: false }),
+  ])
 
   const clientValue = project.clients as
     | { id: string; name: string; email: string | null }
@@ -99,6 +141,22 @@ const ProjectDetailPage = async ({ params }: PageProps) => {
   const client = Array.isArray(clientValue) ? clientValue[0] : clientValue
   const deliverables = deliverablesRaw || []
   const canEdit = role === "owner"
+  const canManageMilestones = Boolean(role)
+  const missingMilestonesTable =
+    milestonesError?.message?.toLowerCase().includes("does not exist") ||
+    milestonesError?.code === "42P01"
+  const missingFinanceTables =
+    invoicesError?.message?.toLowerCase().includes("does not exist") ||
+    invoicesError?.code === "42P01"
+  const canManageFinance = Boolean(role)
+  const canManageFiles = Boolean(role)
+  const ragErrorText = projectFilesError?.message?.toLowerCase() || ""
+  const missingRagTables =
+    ragErrorText.includes("does not exist") ||
+    ragErrorText.includes("schema cache") ||
+    ragErrorText.includes("could not find the table") ||
+    projectFilesError?.code === "42P01" ||
+    projectFilesError?.code === "PGRST205"
   const hasScope = Boolean(scopeDoc)
   const missingTables =
     scopeError?.message?.toLowerCase().includes("does not exist") ||
@@ -198,9 +256,25 @@ const ProjectDetailPage = async ({ params }: PageProps) => {
         </Alert>
       ) : null}
 
+      <ProjectSectionNav
+        sections={[
+          { id: "agreement", label: "Agreement" },
+          { id: "files", label: "Files" },
+          { id: "milestones", label: "Milestones" },
+          { id: "invoices", label: "Invoices" },
+          { id: "change-requests", label: "Changes" },
+          { id: "details", label: "Details" },
+          { id: "portal", label: "Portal link" },
+          { id: "versions", label: "Versions" },
+        ]}
+      />
+
       <div className="grid gap-5 xl:grid-cols-[minmax(0,1fr)_22rem]">
         <div className="flex flex-col gap-5">
-          <section className="sf-card px-5 py-5 md:px-6">
+          <section
+            id="agreement"
+            className="sf-card scroll-mt-24 px-5 py-5 md:px-6"
+          >
             <div className="mb-4 flex flex-wrap items-end justify-between gap-3">
               <div>
                 <h2 className="text-[16px] font-semibold text-sf-text">
@@ -255,7 +329,115 @@ const ProjectDetailPage = async ({ params }: PageProps) => {
             />
           </section>
 
-          <section className="sf-card px-5 py-5 md:px-6">
+          <section
+            id="files"
+            className="sf-card scroll-mt-24 px-5 py-5 md:px-6"
+          >
+            <h2 className="text-[16px] font-semibold text-sf-text">Project files</h2>
+            <p className="mt-1 mb-4 text-[13px] text-sf-text-muted">
+              RAG looks up this project&apos;s files, then answers with a source.
+              Money totals stay on Invoices.
+            </p>
+            {missingRagTables ? (
+              <Alert tone="warn" title="Run Day 19 migration">
+                Run <code>supabase/migrations/20261222_project_rag.sql</code> in the
+                Supabase SQL Editor, then refresh.
+              </Alert>
+            ) : projectFilesError ? (
+              <Alert tone="warn" title="Could not load project files">
+                {projectFilesError.message}
+              </Alert>
+            ) : (
+              <ProjectRagPanel
+                organizationId={orgId}
+                projectId={projectId}
+                canManage={canManageFiles}
+                files={(projectFiles || []) as ProjectFileItem[]}
+              />
+            )}
+          </section>
+
+          <section
+            id="milestones"
+            className="sf-card scroll-mt-24 px-5 py-5 md:px-6"
+          >
+            <h2 className="text-[16px] font-semibold text-sf-text">Milestones</h2>
+            <p className="mt-1 mb-4 text-[13px] text-sf-text-muted">
+              Delivery checkpoints. Send for client review; client accepts or rejects
+              on the portal.
+            </p>
+            {missingMilestonesTable ? (
+              <Alert tone="warn" title="Run Day 12 migration">
+                Run <code>supabase/migrations/20261217_milestones.sql</code> in the
+                Supabase SQL Editor, then refresh.
+                {milestonesError?.message ? (
+                  <span className="mt-2 block text-[12.5px]">
+                    Error: {milestonesError.message}
+                  </span>
+                ) : null}
+              </Alert>
+            ) : milestonesError ? (
+              <Alert tone="warn" title="Could not load milestones">
+                {milestonesError.message}
+              </Alert>
+            ) : (
+              <MilestonesPanel
+                organizationId={orgId}
+                projectId={projectId}
+                hasClient={Boolean(project.client_id)}
+                canManage={canManageMilestones}
+                milestones={milestones || []}
+                deliverables={deliverables.map((item) => ({
+                  id: item.id,
+                  title: item.title,
+                }))}
+              />
+            )}
+          </section>
+
+          <section
+            id="invoices"
+            className="sf-card scroll-mt-24 px-5 py-5 md:px-6"
+          >
+            <h2 className="text-[16px] font-semibold text-sf-text">Invoices & payments</h2>
+            <p className="mt-1 mb-4 text-[13px] text-sf-text-muted">
+              Agreed vs invoiced vs paid. Generate invoice records with auto numbers;
+              record bank payments as history only.
+            </p>
+            {missingFinanceTables ? (
+              <Alert tone="warn" title="Run Day 13 migration">
+                Run <code>supabase/migrations/20261217_invoices_payments.sql</code> in
+                the Supabase SQL Editor, then refresh.
+              </Alert>
+            ) : invoicesError ? (
+              <Alert tone="warn" title="Could not load invoices">
+                {invoicesError.message}
+              </Alert>
+            ) : (
+              <ProjectFinancePanel
+                organizationId={orgId}
+                projectId={projectId}
+                currency={project.currency}
+                agreedPrice={project.commercial_value}
+                clientName={client?.name || null}
+                hasClient={Boolean(project.client_id)}
+                canManage={canManageFinance}
+                invoices={(invoices || []).map((invoice) => ({
+                  ...invoice,
+                  amount: Number(invoice.amount),
+                }))}
+                payments={(payments || []).map((payment) => ({
+                  ...payment,
+                  amount: Number(payment.amount),
+                }))}
+              />
+            )}
+          </section>
+
+          <section
+            id="change-requests"
+            className="sf-card scroll-mt-24 px-5 py-5 md:px-6"
+          >
             <h2 className="text-[16px] font-semibold text-sf-text">Change requests</h2>
             <p className="mt-1 mb-4 text-[13px] text-sf-text-muted">
               Submit, edit while open, then approve / reject / ask to revise. Approve
@@ -292,7 +474,7 @@ const ProjectDetailPage = async ({ params }: PageProps) => {
         </div>
 
         <aside className="flex flex-col gap-5">
-          <div className="sf-card px-5 py-5">
+          <div id="details" className="sf-card scroll-mt-24 px-5 py-5">
             <h2 className="text-[15px] font-semibold text-sf-text">Project details</h2>
             <p className="mt-1 mb-4 text-[12.5px] text-sf-text-muted">
               Client, price, and dates. Required client before scope save.
@@ -311,7 +493,7 @@ const ProjectDetailPage = async ({ params }: PageProps) => {
             />
           </div>
 
-          <div className="sf-card px-5 py-5">
+          <div id="portal" className="sf-card scroll-mt-24 px-5 py-5">
             {portalTokensError?.message?.toLowerCase().includes("does not exist") ||
             portalTokensError?.code === "42P01" ? (
               <p className="text-[13px] text-sf-pending">
@@ -329,7 +511,7 @@ const ProjectDetailPage = async ({ params }: PageProps) => {
             )}
           </div>
 
-          <div className="sf-card px-5 py-5">
+          <div id="versions" className="sf-card scroll-mt-24 px-5 py-5">
             <h2 className="text-[15px] font-semibold text-sf-text">Version history</h2>
             <p className="mt-1 mb-4 text-[12.5px] text-sf-text-muted">
               Snapshots only when you click Save as new version.

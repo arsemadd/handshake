@@ -219,9 +219,12 @@ export const ChangeRequestPanel = ({
               min="0"
               step="0.01"
               className="sf-input"
-              placeholder="Optional. Applied on approve."
+              placeholder="Optional. Applied only on approve."
               aria-label="Proposed project price"
             />
+            <span className="text-[11.5px] font-normal text-sf-text-soft">
+              Does not change the agreed total until Approve.
+            </span>
           </label>
 
           <div className="flex flex-col gap-3">

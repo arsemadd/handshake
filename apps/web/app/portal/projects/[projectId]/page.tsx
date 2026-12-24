@@ -1,6 +1,7 @@
 import Link from "next/link"
 import { redirect } from "next/navigation"
 import { createClient } from "@/lib/supabase/server"
+import { PortalAccessDenied } from "@/components/portal-access-denied"
 import { PortalProjectView } from "@/components/portal-project-view"
 import { parsePortalPayload } from "@/lib/portal"
 
@@ -29,9 +30,14 @@ const PortalProjectPage = async ({ params }: PageProps) => {
       <div className="mx-auto max-w-lg rounded-[16px] border border-sf-border bg-white px-5 py-5 text-[14px] text-sf-attention">
         Could not load this project. Run Day 10 SQL if needed.
         <span className="mt-2 block text-[12.5px]">{error.message}</span>
-        <Link href="/portal" className="sf-link mt-3 inline-block">
-          Back to portal
-        </Link>
+        <div className="mt-4 flex flex-wrap gap-2">
+          <Link href="/portal/login" className="sf-btn sf-btn-primary">
+            Client login
+          </Link>
+          <Link href="/portal" className="sf-btn sf-btn-secondary">
+            Portal home
+          </Link>
+        </div>
       </div>
     )
   }
@@ -39,20 +45,35 @@ const PortalProjectPage = async ({ params }: PageProps) => {
   const payload = parsePortalPayload(data)
   if (!payload || payload.error) {
     return (
-      <div className="mx-auto max-w-lg rounded-[16px] border border-sf-border bg-white px-5 py-5 text-[14px] text-sf-attention">
-        {payload?.error || "Access denied."}
-        <Link href="/portal" className="sf-link mt-3 inline-block">
-          Back to portal
-        </Link>
-      </div>
+      <PortalAccessDenied
+        variant="session"
+        reason={payload?.error || null}
+      />
     )
   }
+
+  const { data: financeData } = await supabase.rpc("portal_finance_json", {
+    p_org: payload.access.organization_id,
+    p_project: payload.access.project_id,
+  })
+
+  const finance = financeData as
+    | {
+        currency: string
+        agreed_price: number | null
+        invoiced: number
+        paid: number
+        outstanding: number
+        overdue: number
+      }
+    | null
 
   return (
     <PortalProjectView
       payload={payload}
       mode="session"
       lockedEmail={user.email.toLowerCase()}
+      finance={finance}
     />
   )
 }

@@ -75,10 +75,18 @@ const PortalHomePage = async () => {
       </div>
 
       {projects.length === 0 ? (
-        <p className="rounded-[16px] border border-sf-border bg-white px-4 py-5 text-[14px] text-sf-text-muted">
-          No invited projects yet. Ask the agency to invite this email on the
-          client profile.
-        </p>
+        <div className="rounded-[16px] border border-sf-pending/30 bg-sf-pending-soft px-4 py-5">
+          <p className="text-[14px] font-semibold text-sf-text">
+            No invited projects yet
+          </p>
+          <p className="mt-1 text-[13.5px] text-sf-text-muted">
+            Ask the agency to invite this email on the client profile, or use
+            the secret project link they sent.
+          </p>
+          <Link href="/portal/login" className="sf-btn sf-btn-secondary mt-4">
+            Switch account
+          </Link>
+        </div>
       ) : (
         <div className="grid gap-3">
           {projects.map((project) => (

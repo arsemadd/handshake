@@ -189,15 +189,11 @@ export const updateProjectCommercial = async (formData: FormData) => {
   const projectId = String(formData.get("project_id") || "")
   const clientId = String(formData.get("client_id") || "").trim() || null
   const currency = String(formData.get("currency") || "ETB").trim() || "ETB"
-  const valueRaw = String(formData.get("commercial_value") || "").trim()
   const startDate = String(formData.get("start_date") || "").trim() || null
   const endDate = String(formData.get("end_date") || "").trim() || null
   const status = String(formData.get("status") || "draft")
 
-  const commercialValue = valueRaw === "" ? null : Number(valueRaw)
-  if (valueRaw !== "" && Number.isNaN(commercialValue)) {
-    return { error: "Commercial value must be a number." }
-  }
+  // D-018: never update commercial_value here — approve path only.
 
   if (!["draft", "active", "done"].includes(status)) {
     return { error: "Invalid status." }
@@ -226,7 +222,6 @@ export const updateProjectCommercial = async (formData: FormData) => {
     .update({
       client_id: clientId,
       currency,
-      commercial_value: commercialValue,
       start_date: startDate,
       end_date: endDate,
       status,

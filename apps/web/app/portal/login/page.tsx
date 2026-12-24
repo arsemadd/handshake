@@ -2,7 +2,21 @@ import Link from "next/link"
 import { signIn } from "@/app/actions/auth"
 import { AuthForm } from "@/components/auth-form"
 
-const PortalLoginPage = () => {
+type PageProps = {
+  searchParams: Promise<{ next?: string }>
+}
+
+const safePortalNext = (value: string | undefined) => {
+  if (!value) return "/portal"
+  if (!value.startsWith("/portal")) return "/portal"
+  if (value.startsWith("//")) return "/portal"
+  return value
+}
+
+const PortalLoginPage = async ({ searchParams }: PageProps) => {
+  const { next } = await searchParams
+  const nextPath = safePortalNext(next)
+
   return (
     <div className="mx-auto flex w-full max-w-md flex-col gap-5">
       <div>
@@ -13,7 +27,7 @@ const PortalLoginPage = () => {
         </p>
       </div>
       <div className="sf-card px-5 py-5">
-        <AuthForm action={signIn} submitLabel="Sign in" nextPath="/portal" />
+        <AuthForm action={signIn} submitLabel="Sign in" nextPath={nextPath} />
       </div>
       <p className="text-[13px] text-sf-text-muted">
         Need an account?{" "}

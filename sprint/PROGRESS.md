@@ -17,17 +17,17 @@ Working calendar: `sprint/CALENDAR.md` (not the long original plan).
 | 8 | | Done | Change-request create/submit workflow (owner submits request + proposed changes) | 20261205_change_requests.sql; `submitScopeChangeRequest`; `ChangeRequestForm` | Day 9: approval / reject / revise rules |
 | 9 | 2026-12-07 | Done | Approval rules + owner decide UI; Habesha approve verified | prd-change-requests; ChangeRequestPanel; D-016 | Day 10 client view |
 | 10 | 2026-12-07 | Done | Client portal: secret link + invited email can decide; Habesha verified | /portal; D-017; portal hash fix | Day 11: lock totals / block unapproved money changes |
-| 11 | | Not started | CEO payment fight + lock totals | | |
-| 12 | | Not started | Milestones | | |
-| 13 | | Not started | Invoice + payment records | | |
-| 14 | | Not started | Flex | | |
-| 15 | | Not started | Dashboard | | |
-| 16 | | Not started | Break-the-product UX | | |
-| 17 | | Not started | QA | | |
-| 18 | | Not started | First AI feature | | |
-| 19 | | Not started | RAG | | |
-| 20 | | Not started | AI tests | | |
-| 21 | | Not started | Flex | | |
+| 11 | 2026-12-17 | Done | Negotiated no bank pay-in; locked totals to approve path only | D-018; prd-lock-totals; read-only agreed price | Day 12 milestones + client accept |
+| 12 | 2026-12-17 | Done | Milestones + client accept on portal | D-019; 20261217_milestones.sql; MilestonesPanel | Run SQL; Habesha milestone accept |
+| 13 | 2026-12-17 | Done | Invoice/payment records + invoices grid (no tax ERP) | D-020; 20261217_invoices_payments.sql; ProjectFinancePanel | Run SQL; generate Habesha invoice |
+| 14 | 2026-12-17 | Done | Week 2 path green + invoice status colors | Habesha INV-2026-0001; invoiceStatusBadge | Day 15 dashboard metrics |
+| 15 | 2026-12-17 | Done | Owner dashboard: gap north star + timeline | D-021; prd-owner-dashboard; Overview rebuild | Day 16 break UX |
+| 16 | 2026-12-17 | Done | Empty/denied/overdue UX (top 3) | prd-empty-error-states; invoices reset; portal denied; overdue CTAs | Spot-check 3 states; Day 17 QA plan | |
+| 17 | 2026-12-22 | Done | QA cases + permission/balance run; P-01 and B-10 fixed | product/qa-day17.md; D-023 | Day 18 AI class + scope draft |
+| 18 | 2026-12-22 | Done | Free local Ollama draft; PM saved Habesha lines after check | D-024; D-025; D-026; tinyllama | Day 19 RAG |
+| 19 | 2026-12-22 | Done | Habesha RAG live: source quote, unknown, money quote, balance refusal, invoices unchanged | D-027; D-028; prd-project-rag | Day 20: 30 fake eval cases |
+| 20 | 2026-12-24 | Done | PM accepted Day 20 after live conflict, tenant, and invoice checks. Full 30 live rerun still a known gap | D-033; eval-day20.md | Day 21 flex: catch up, do not start Day 22 if behind |
+| 21 | 2026-12-24 | In progress | PM locked commit/deploy Days 11–20; host AI later. Live Draft/RAG expected to fail | D-034; D-035; week3-checkpoint.md | Push, deploy, then signed-in live check of invoices |
 | 22 | | Not started | AI incident + guardrails | | |
 | 23 | | Not started | Pricing | | |
 | 24 | | Not started | Landing page | | |
@@ -50,4 +50,7 @@ Working calendar: `sprint/CALENDAR.md` (not the long original plan).
 - We build and deploy from week 1.
 - AI / RAG is week 3, while the core app already exists.
 - Marketing, pricing, and sales are week 4, on a live product.
+
+
+
 

@@ -104,18 +104,18 @@ export const ProjectCommercialForm = ({
             aria-label="Currency"
           />
         </label>
-        <label className="sf-label">
+        <div className="sf-label">
           Agreed price
-          <input
-            name="commercial_value"
-            type="number"
-            step="0.01"
-            min="0"
-            defaultValue={commercialValue ?? ""}
-            className="sf-input"
-            aria-label="Agreed price"
-          />
-        </label>
+          <div
+            className="rounded-[12px] border border-sf-border bg-sf-surface-muted px-3 py-2.5 text-[14px] font-semibold text-sf-text"
+            aria-label="Agreed price locked"
+          >
+            {commercialValue != null ? `${currency} ${commercialValue}` : "—"}
+          </div>
+          <p className="text-[11.5px] font-normal text-sf-text-soft">
+            Locked. Updates only when a change request is approved.
+          </p>
+        </div>
       </div>
       <div className="grid grid-cols-2 gap-3">
         <label className="sf-label">

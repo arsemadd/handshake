@@ -16,6 +16,20 @@ export type PortalChangeRequest = {
   lines: PortalDeliverable[]
 }
 
+export type PortalMilestone = {
+  id: string
+  title: string
+  notes: string | null
+  due_date: string | null
+  scope_deliverable_id: string | null
+  deliverable_title: string | null
+  status: string
+  decision_reason: string | null
+  decided_by_email: string | null
+  decided_at?: string | null
+  created_at: string
+}
+
 export type PortalProjectPayload = {
   error: string | null
   access: {
@@ -42,6 +56,15 @@ export type PortalProjectPayload = {
     deliverables: PortalDeliverable[]
   } | null
   change_requests: PortalChangeRequest[]
+  milestones?: PortalMilestone[]
+  finance?: {
+    currency: string
+    agreed_price: number | null
+    invoiced: number
+    paid: number
+    outstanding: number
+    overdue: number
+  } | null
 }
 
 export const parsePortalPayload = (data: unknown): PortalProjectPayload | null => {
@@ -52,6 +75,7 @@ export const parsePortalPayload = (data: unknown): PortalProjectPayload | null =
   return {
     ...payload,
     change_requests: payload.change_requests || [],
+    milestones: payload.milestones || [],
     scope: payload.scope
       ? {
           summary: payload.scope.summary || "",
