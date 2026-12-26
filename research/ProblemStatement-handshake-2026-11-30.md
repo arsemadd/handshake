@@ -11,7 +11,7 @@ These are **product slogans**. They describe a solution. They do not describe a 
 - “Manage client work from agreement to invoice.”
 - “From client agreement to invoice, all in one workflow.”
 
-A problem statement must still make sense if ScopeFlow does not exist.
+A problem statement must still make sense if Handshake does not exist.
 
 ## Problem statement (working) — PM v1, 30 Nov, accepted with nits
 
@@ -50,7 +50,7 @@ These may be **one problem** or **four different problems**. That is an unknown.
 ## Business impact
 
 - **User impact:** unknown money, unknown hours, unknown how often.
-- **ScopeFlow impact:** if the pain is rare or already solved, we should not build this.
+- **Handshake impact:** if the pain is rare or already solved, we should not build this.
 - Do not write “agencies lose money” as a number. We have no number.
 
 ## Evidence

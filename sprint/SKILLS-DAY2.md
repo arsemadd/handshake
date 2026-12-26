@@ -1,6 +1,6 @@
 # Skills practised — Day 2 (simulated interviews)
 
-**Simulated only.** These lessons are about *how to do PM work*, not proof that the market wants ScopeFlow.
+**Simulated only.** These lessons are about *how to do PM work*, not proof that the market wants Handshake.
 
 ## What the three interviews taught you
 
@@ -95,6 +95,6 @@ Still guided (not independent): you needed reminders on Habesha money detail, A0
 
 ## Quiz yourself later
 
-1. Why is Hana a bad beachhead for ScopeFlow’s first beta?
+1. Why is Hana a bad beachhead for Handshake’s first beta?
 2. What must never happen in the product when a change is only in Telegram?
 3. Who buys at Kuraz Tech, and why does that change the sales story?

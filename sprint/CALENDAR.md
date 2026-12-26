@@ -81,7 +81,7 @@ Deploy happens in **week 1**, not week 4. Week 4 is for making it better and lea
 | Day | What you do | What we build |
 |---|---|---|
 | 22 | Incident: AI gives a wrong “in scope” answer. You run the review | Guardrails + approve/edit/reject |
-| 23 | Pricing + simple money model for ScopeFlow itself | Pricing page copy in the app |
+| 23 | Pricing + simple money model for Handshake itself | Pricing page copy in the app |
 | 24 | Marketing: one clear message, landing page | Public landing page |
 | 25 | Sales: demo script, objections. I am the buyer | 90-second demo path in the app |
 | 26 | Release: what is ready, what is not, how we roll back | Bug freeze + release notes |

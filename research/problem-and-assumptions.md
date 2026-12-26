@@ -17,7 +17,7 @@ This is **A01**. It is not known.
 
 | ID | Statement | Note |
 |---|---|---|
-| K01 | We are building a product currently named ScopeFlow | OK |
+| K01 | We are building a product currently named Handshake | OK |
 | K04 | The PM’s job this sprint is to test the hypothesis and ship a narrow beta | OK |
 | K05 | We will not process payments, issue tax invoices, or replace accounting | Decision, not research |
 | K06 | No real customer outreach this sprint | Decision |

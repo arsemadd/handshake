@@ -27,8 +27,8 @@ Working calendar: `sprint/CALENDAR.md` (not the long original plan).
 | 18 | 2026-12-22 | Done | Free local Ollama draft; PM saved Habesha lines after check | D-024; D-025; D-026; tinyllama | Day 19 RAG |
 | 19 | 2026-12-22 | Done | Habesha RAG live: source quote, unknown, money quote, balance refusal, invoices unchanged | D-027; D-028; prd-project-rag | Day 20: 30 fake eval cases |
 | 20 | 2026-12-24 | Done | PM accepted Day 20 after live conflict, tenant, and invoice checks. Full 30 live rerun still a known gap | D-033; eval-day20.md | Day 21 flex: catch up, do not start Day 22 if behind |
-| 21 | 2026-12-24 | In progress | PM locked commit/deploy Days 11–20; host AI later. Live Draft/RAG expected to fail | D-034; D-035; week3-checkpoint.md | Push, deploy, then signed-in live check of invoices |
-| 22 | | Not started | AI incident + guardrails | | |
+| 21 | 2026-12-24 | Done | Flex: Days 11–20 deployed. Live invoices checked. Gaps stay: leftover Day 20 cases; live AI localhost-only | D-034; D-035; D-036 | Day 22: AI incident + guardrails |
+| 22 | 2026-12-25 | In progress | Online-shop ask: RAG said Found in Simulated Habesha proposal. Quote includes Out of scope: online shop. Not a wrong yes. Guardrails not built. PM asked to skip to Day 23 | Habesha Files asks | PM decides: is Found-on-a-yes/no ask the incident? Then guardrails, or name the leftover. Do not start Day 23 yet |
 | 23 | | Not started | Pricing | | |
 | 24 | | Not started | Landing page | | |
 | 25 | | Not started | Sales demo | | |

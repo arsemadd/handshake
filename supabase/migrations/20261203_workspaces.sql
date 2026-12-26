@@ -1,4 +1,4 @@
--- ScopeFlow Day 2: workspaces (organisations) + membership
+-- Handshake Day 2: workspaces (organisations) + membership
 -- Run this in Supabase → SQL Editor → New query → Run
 
 create table if not exists public.organizations (

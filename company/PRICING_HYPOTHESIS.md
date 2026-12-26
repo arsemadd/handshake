@@ -1,4 +1,4 @@
-# ScopeFlow pricing hypothesis v0
+# Handshake pricing hypothesis v0
 
 Status: **Day 6 practice only.** This is a pricing guess, not validated customer evidence.  
 Date: 2026-12-04  

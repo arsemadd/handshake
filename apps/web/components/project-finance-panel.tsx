@@ -469,7 +469,7 @@ export const ProjectFinancePanel = ({
         <form onSubmit={handleCreateInvoice} className="flex flex-col gap-3.5">
           <div className="rounded-[14px] border border-sf-border bg-sf-surface-muted px-3 py-3 text-[13px] text-sf-text-muted">
             Number is assigned automatically (INV-YYYY-####). Legal tax invoice stays
-            outside ScopeFlow.
+            outside Handshake.
           </div>
           <label className="sf-label">
             Amount ({currency})

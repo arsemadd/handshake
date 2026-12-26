@@ -8,7 +8,7 @@ const geist = Geist({
 })
 
 export const metadata: Metadata = {
-  title: "ScopeFlow",
+  title: "Handshake",
   description: "Clear scope. Quiet confidence.",
 }
 

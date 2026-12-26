@@ -5,7 +5,7 @@
 
 ## Why
 
-ScopeFlow helps agencies keep a clear, reliable record of what they agreed to deliver for each client project. When the baseline changes, owners need a frozen copy of “what we agreed then.”
+Handshake helps agencies keep a clear, reliable record of what they agreed to deliver for each client project. When the baseline changes, owners need a frozen copy of “what we agreed then.”
 
 ## Rules
 

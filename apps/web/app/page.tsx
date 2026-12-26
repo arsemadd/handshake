@@ -5,7 +5,7 @@ export default function Home() {
     <main className="min-h-full bg-sf-canvas">
       <div className="mx-auto flex min-h-full w-full max-w-5xl flex-col px-6 py-8 md:px-10">
         <header className="flex items-center justify-between">
-          <p className="text-[15px] font-semibold text-sf-text">ScopeFlow</p>
+          <p className="text-[15px] font-semibold text-sf-text">Handshake</p>
           <Link href="/login" className="sf-btn sf-btn-secondary text-[13px]">
             Sign in
           </Link>

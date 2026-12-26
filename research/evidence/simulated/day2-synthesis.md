@@ -13,7 +13,7 @@ All three feel friction somewhere between agreement, work done, invoice, and mon
 |---|---|---|
 | S01 Selam (agency owner) | Extra work done, never reviewed/billed | Month-end extras list + owner yes/no; do not replace accountant |
 | S02 Dawit (software PL) | “Small” change skips CR → acceptance delay → invoice waits | Capture/classify change before work; handoff to finance; buyer is CEO |
-| S03 Hana (solo) | Clear invoice, client won’t pay yet | Out of ScopeFlow beta centre — collections / terms, not our trail |
+| S03 Hana (solo) | Clear invoice, client won’t pay yet | Out of Handshake beta centre — collections / terms, not our trail |
 
 ## Beachhead decision (PM)
 

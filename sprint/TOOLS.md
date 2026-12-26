@@ -6,8 +6,8 @@ We will **not** set up every tool on Day 1. That would waste Monday.
 
 | Tool | How we use it |
 |---|---|
-| This ScopeFlow folder | Company HQ: decisions, research, tracker (instead of Notion for now) |
-| GitHub | New private repo `arsemadd/scopeflow` (same account as Daymark). Do not reuse another project. |
+| This Handshake folder | Company HQ: decisions, research, tracker (instead of Notion for now) |
+| GitHub | New private repo `arsemadd/handshake` (same account as Onward). Do not reuse another project. |
 | Next.js + TypeScript | The app |
 | Supabase | Login, database, files, later AI search |
 | Vercel | Put the app on the internet |

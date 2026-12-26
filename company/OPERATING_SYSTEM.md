@@ -1,4 +1,4 @@
-# ScopeFlow operating system
+# Handshake operating system
 
 This is how the company runs during the 30-day founding PM sprint.
 

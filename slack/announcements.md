@@ -2,7 +2,7 @@
 
 ## 2026-11-28 — Founder, pre-boarding
 
-Welcome to ScopeFlow. You start Monday as our first Product Manager.
+Welcome to Handshake. You start Monday as our first Product Manager.
 
 The ambition: **stop small agencies losing money between client agreements and payments.** That is a claim, not a fact. On Monday I will ask you to show me why this deserves a product — with a charter, an operating system, and the questions the founding story has not answered.
 

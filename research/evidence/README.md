@@ -8,7 +8,7 @@
 | `simulated/` | Day 2+ sessions where I play a customer |
 | `competitors/` | Day 3 teardowns (real websites — this is allowed) |
 | `synthesis.md` | Themes after several sessions (created later) |
-| `../ProblemStatement-scopeflow-2026-11-30.md` | Problem draft |
+| `../ProblemStatement-handshake-2026-11-30.md` | Problem draft |
 | `../problem-and-assumptions.md` | A01–A17 status |
 | `../interview-guide.md` | Questions |
 | `../screening-tracker.md` | Who we (simulate) talk to |

@@ -78,6 +78,7 @@ body {
   color: var(--sf-text);
 }
 
+@layer components {
 .sf-card {
   background: var(--sf-surface);
   border: 1px solid var(--sf-border);
@@ -252,4 +253,5 @@ body {
 
 .sf-link:hover {
   text-decoration: underline;
+}
 }

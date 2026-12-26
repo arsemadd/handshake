@@ -3,16 +3,16 @@
 **Date:** 2026-12-24  
 **Author:** CTO (simulated)  
 **Owner:** Founding PM  
-**Status:** PM locked deploy now (D-034) and host the model later (D-035). Leftover Day 20 live cases and Day 22 start are still open.
+**Status:** Day 21 closed by PM accept (D-036). Leftover Day 20 live cases and live Draft/RAG stay known gaps.
 
-This is a company record, not a live 29/30 score and not proof that real customers want ScopeFlow. All Habesha work is **simulated**.
+This is a company record, not a live 29/30 score and not proof that real customers want Handshake. All Habesha work is **simulated**.
 
 ## Week 3 done-when
 
 Calendar: AI can answer from a project file with a source, or say it does not know. Money is still calculated by normal code.
 
 **Localhost Habesha:** met, with the Day 20 gap below.  
-**Live URL https://scopeflow-teal.vercel.app/:** not proven today. No signed-in check on the live URL.
+**Live URL https://scopeflow-teal.vercel.app/:** Vercel deploy of `f0a1070` succeeded 2026-12-24. PM signed in. Live Overview shows gap ETB 0, agreed/issued ETB 676.98, outstanding ETB 676.98, overdue ETB 0. Live Invoices shows INV-2026-0001 issued, ETB 676.98, paid ETB 0, due 12/31/2026. Live Draft/RAG expected to fail until a hosted model exists (D-035).
 
 ## Evidence used
 
@@ -22,7 +22,7 @@ Calendar: AI can answer from a project file with a source, or say it does not kn
 | `product/eval-day20.md` D-033 | Day 20 closed by PM accept. Full 30 live rerun not finished |
 | `git` | Last commit on `main` / `origin/main`: `cff1c22` Day 10 portal, 2026-12-15. Week 2 after Day 10 and all Week 3 files are uncommitted |
 | `origin/main` project page | Agreement, change requests, portal links, version history. No Project files. No invoices nav in that tree |
-| Live homepage and login, 2026-12-24 | Public pages load. Copy matches `origin/main`. Signed-in live screens were not opened |
+| Live homepage and login, 2026-12-24 | Public pages load. After deploy, invoices URL redirects to Sign in. Signed-in live screens were not opened |
 | Code | Draft and RAG call `OLLAMA_BASE_URL` default `http://127.0.0.1:11434` |
 
 A 307 from live `/app/.../invoices` only means login is required. It does **not** prove invoices exist on the live URL.
@@ -43,7 +43,7 @@ A 307 from live `/app/.../invoices` only means login is required. It does **not*
 
 | Item | Why it is not a live demo yet |
 |---|---|
-| Days 11–20 product work | Uncommitted. Not on `origin/main` |
+| Days 11–20 product work | Committed as `f0a1070` and pushed. Vercel reported deploy success. Signed-in live check still open |
 | Scope draft | Needs local Ollama `tinyllama` on this laptop |
 | RAG embeddings | Needs local Ollama `nomic-embed-text` on this laptop |
 | Live Vercel AI | Vercel cannot call `127.0.0.1` on this laptop. No hosted Ollama is recorded |
@@ -54,14 +54,15 @@ A 307 from live `/app/.../invoices` only means login is required. It does **not*
 
 CTO draft. These are open questions, not decisions.
 
-1. Leave Day 20’s unfinished live cases as a known gap, or finish them on flex.
+1. Leave Day 20’s unfinished live cases as a known gap, or finish them on flex. Still open.
 2. **Locked D-034:** commit and deploy Days 11–20. Live invoices and dashboard may work. Live Draft and RAG stay broken until a hosted model exists.
 3. **Locked D-035:** host the model later. This sprint keeps free local Ollama. No paid model on this deploy.
-4. Day 22 is an AI incident on a wrong “in scope” answer. That review needs a working RAG path. Localhost has one. The live URL is unproven.
+4. Day 22 is an AI incident on a wrong “in scope” answer. That review needs a working RAG path. Localhost has one. Live invoices now work. Live Draft/RAG still expected to fail. Still open.
 
 ## Not claimed
 
 - Real customer evidence
 - Live 29/30
-- Production RAG or production invoices
-- That git `main` is the same as the laptop app
+- Production RAG or production Draft
+- A live 30-case eval rerun
+- That leftover Day 20 live cases were finished

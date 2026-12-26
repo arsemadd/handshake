@@ -1,11 +1,11 @@
-﻿# PRD — Lock totals (Day 11)
+# PRD — Lock totals (Day 11)
 
 **Status:** Locked 2026-12-17 (D-018)  
 **Owner:** Founding PM  
 
 ## Buyer answer (no bank payments)
 
-ScopeFlow will make sure only client-approved changes increase the project's agreed price, so you know exactly how much to invoice, while payments continue through your existing bank account.
+Handshake will make sure only client-approved changes increase the project's agreed price, so you know exactly how much to invoice, while payments continue through your existing bank account.
 
 ## Rules
 

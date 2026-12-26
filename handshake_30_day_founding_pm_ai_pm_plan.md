@@ -1,11 +1,11 @@
-# ScopeFlow: 30-Day Founding Product Manager & AI Product Manager Sprint
+# Handshake: 30-Day Founding Product Manager & AI Product Manager Sprint
 
 **Version:** 1.0  
 **Program length:** 30 calendar days, with four built-in recovery days  
 **Cadence:** One numbered day at a time; never skip a learning gate  
 **Recommended workload:** 2.5–4 focused hours on execution days  
 **Working market:** Discover with service businesses in Addis Ababa and internationally; choose one beachhead segment using evidence  
-**Working product name:** ScopeFlow (temporary; subject to naming and trademark checks)
+**Working product name:** Handshake (temporary; subject to naming and trademark checks)
 
 > **Important expectation:** Thirty days can produce a credible product discovery record, a working deployed beta, real-user feedback, a commercial test, and a strong portfolio case study. It cannot make anyone an expert in every PM discipline. The goal is to build repeatable habits and demonstrable competence, then continue improving through real use.
 
@@ -13,7 +13,7 @@
 
 ## 0. Your assignment
 
-You have joined **ScopeFlow** as its first Product Manager. The company has a founder, a small product and engineering team, an initial product hypothesis, limited time, and no validated product-market fit.
+You have joined **Handshake** as its first Product Manager. The company has a founder, a small product and engineering team, an initial product hypothesis, limited time, and no validated product-market fit.
 
 You are accountable for finding a painful customer problem, deciding what to build, aligning the team, shipping a usable product, getting it in front of customers, and learning whether the business can make money.
 
@@ -52,11 +52,11 @@ By the end, aim to have:
 
 ## 1.1 Company brief
 
-**Company:** ScopeFlow  
+**Company:** Handshake  
 **Category:** B2B SaaS / professional-services operations / receivables visibility  
 **Product thesis:** Give small project-based service firms one traceable workflow connecting what was agreed, what changed, what was delivered, what the client approved, what was invoiced, and what has been paid.
 
-ScopeFlow is not intended to become a full accounting package, a bank, a payment processor, or another general project-management app. The initial hypothesis is that a specific handoff is poorly managed: the handoff between **commercial agreement, changing project scope, milestone acceptance, and collection**.
+Handshake is not intended to become a full accounting package, a bank, a payment processor, or another general project-management app. The initial hypothesis is that a specific handoff is poorly managed: the handoff between **commercial agreement, changing project scope, milestone acceptance, and collection**.
 
 ### Problem hypothesis (not yet validated)
 
@@ -107,7 +107,7 @@ The product's proposed centre of gravity:
 6. Recorded payments linked to invoices.
 7. A project timeline showing the evidence behind each state.
 
-**Differentiation statement to test:** “ScopeFlow helps small service teams stop losing track of approved work and money due by connecting scope changes, client approvals, delivery milestones, and receivables in one auditable project record.”
+**Differentiation statement to test:** “Handshake helps small service teams stop losing track of approved work and money due by connecting scope changes, client approvals, delivery milestones, and receivables in one auditable project record.”
 
 This is not a proven competitive advantage. It is a hypothesis to test against existing tools and actual customer workflows.
 
@@ -115,19 +115,19 @@ This is not a proven competitive advantage. It is a hypothesis to test against e
 
 Do not assume there is an empty market. Existing products already cover portions of this workflow.
 
-| Product / category | Existing strength to investigate | Question ScopeFlow must answer |
+| Product / category | Existing strength to investigate | Question Handshake must answer |
 |---|---|---|
 | HoneyBook | Client pipeline, proposals, contracts, invoices, payments, automations, client management | Is its workflow too broad or insufficient for linking each approved scope change to delivery and receivable evidence for our target segment? |
 | Bonsai | Freelancer CRM, proposals, contracts, invoices, projects, client portal | What do users still manage outside Bonsai when project scope changes? |
 | Productive | Agency project management, budgets, resource planning, profitability | Is the missing workflow client-facing change approval and the resulting billing evidence, or does Productive already solve it? |
-| Ethiopian e-invoicing/accounting products (e.g. Meda, LeHisab, Deresegn and others) | Local invoicing, bookkeeping, tax/fiscal workflows, payments, business management | Which systems should ScopeFlow integrate with or complement rather than replace? |
+| Ethiopian e-invoicing/accounting products (e.g. Meda, LeHisab, Deresegn and others) | Local invoicing, bookkeeping, tax/fiscal workflows, payments, business management | Which systems should Handshake integrate with or complement rather than replace? |
 | Spreadsheets + WhatsApp + email + accounting software | Familiar, cheap, flexible workarounds | What specific failure or recurring cost makes a dedicated product worth paying for? |
 
 **Required competitor research method:** Create trial accounts or inspect complete product demos where possible. Run the same workflow in each product: create a client, agree a scope, change the scope, request approval, record milestone delivery, create an invoice or payment record, and find the evidence later. Record clicks, friction, missing states, pricing, integrations, target customer, and customer reviews. Never infer a product limitation from its marketing page alone.
 
 ## 1.4 Financial and regulatory boundaries for this MVP
 
-ScopeFlow is a commercial workflow and receivables visibility product for the first release. It will **not** hold funds, initiate transfers, store bank credentials, process card details, issue legally compliant fiscal invoices, calculate tax liabilities, or act as an accounting ledger.
+Handshake is a commercial workflow and receivables visibility product for the first release. It will **not** hold funds, initiate transfers, store bank credentials, process card details, issue legally compliant fiscal invoices, calculate tax liabilities, or act as an accounting ledger.
 
 For the beta:
 
@@ -600,7 +600,7 @@ Use API keys only on the server. Do not put secrets in browser code. Apply tenan
 
 **Mission:** Win alignment on the problem before selling a solution.  
 **Work:** Prepare a 7–10 slide presentation: customer, problem, evidence, current alternatives, segment comparison, business impact, competitive landscape, risks, recommendation, and decisions requested.  
-**Role-play:** CEO challenges sample size, segment choice, market size, and whether ScopeFlow is just another project tool. Defend with evidence and acknowledge gaps.  
+**Role-play:** CEO challenges sample size, segment choice, market size, and whether Handshake is just another project tool. Defend with evidence and acknowledge gaps.  
 **Deliverables:** Presentation deck; speaker notes; decision log; updated charter.  
 **Done when:** CEO/board simulation approves further validation or sends you back to gather more evidence.
 
@@ -855,7 +855,7 @@ The product sits near finance workflows. You need enough domain literacy to ask 
 - Direct costs, contribution, gross margin, and project-level profitability assumptions.
 - Days Sales Outstanding (DSO) as a portfolio-level measure, with its assumptions and limitations.
 - Currency, exchange-rate exposure, and why mixed-currency totals must not be added without conversion rules.
-- Subscription revenue, annual recurring revenue, monthly recurring revenue, churn, expansion, and contraction for ScopeFlow's own SaaS model.
+- Subscription revenue, annual recurring revenue, monthly recurring revenue, churn, expansion, and contraction for Handshake's own SaaS model.
 
 ## 8.2 SaaS business metrics
 
@@ -975,7 +975,7 @@ The learning system must tell you what to do next. You should not start a sessio
 
 Set reminders in the user's local time zone, **Africa/Addis_Ababa**:
 
-- **Daily start reminder:** “Open ScopeFlow Day [current day]. Read the mission. Choose today's outcome. Update Jira.”
+- **Daily start reminder:** “Open Handshake Day [current day]. Read the mission. Choose today's outcome. Update Jira.”
 - **Daily close reminder:** “Update tickets, save today's artifact, log decisions, and write the next action.”
 - **Weekly review reminder:** “Prepare the CEO review: shipped work, user evidence, metrics, risks, decisions, and next priorities.”
 - **Missed-day recovery reminder:** “Do not skip the unfinished day. Resume the next incomplete task or use the next flex day.”
@@ -1123,7 +1123,7 @@ Use these rules every time you work with the assistant as your simulated startup
 Copy this into the conversation at the start of each session:
 
 ```text
-We are running the ScopeFlow founding PM sprint.
+We are running the Handshake founding PM sprint.
 Current sprint day: Day __.
 Review the 30-day plan and the previous day's status.
 Act as the relevant simulated team members for today's assignment.
@@ -1136,7 +1136,7 @@ At the end, update the progress tracker and tell me the next physical action.
 ## Standard end-of-day review
 
 ```text
-SCOPEFLOW END-OF-DAY REVIEW — Day __
+HANDSHAKE END-OF-DAY REVIEW — Day __
 1. What did I complete? Link the artifact.
 2. What evidence did I collect?
 3. What decision did I make and why?
@@ -1181,4 +1181,4 @@ These links are starting points for investigation. Product capabilities and pric
 
 At the end of each day, the product should be more understood, more usable, more reliable, or more commercially validated than it was before. If the only output is a set of notes, the day is not complete.
 
-**Your job is not to prove that the original ScopeFlow idea was right. Your job is to discover what customers need, make responsible decisions, and build the most valuable product the evidence justifies.**
+**Your job is not to prove that the original Handshake idea was right. Your job is to discover what customers need, make responsible decisions, and build the most valuable product the evidence justifies.**

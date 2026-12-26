@@ -1,4 +1,4 @@
-# ScopeFlow company charter v0
+# Handshake company charter v0
 
 Status: **Day 1, CEO reviewed.** Unknowns moved into the right section. Still a hypothesis, not proof.  
 Date: 2026-11-30  
@@ -6,10 +6,10 @@ Author: Founding PM
 
 ## Known (evidence or explicit founding constraint)
 
-- Working name: ScopeFlow (temporary; trademark not checked).
+- Working name: Handshake (temporary; trademark not checked).
 - We will not hold funds, process payments, issue fiscal invoices, or replace accounting software.
 - No real customer outreach this sprint. Interviews are simulated.
-- GitHub: `arsemadd/scopeflow`.
+- GitHub: `arsemadd/handshake`.
 - Category is still a **hypothesis**: B2B SaaS for the trail from agreed work to what was billed and paid. That is not proof customers want it.
 
 ## Assumed (founder's belief until tested)

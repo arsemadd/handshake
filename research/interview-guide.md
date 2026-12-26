@@ -1,21 +1,21 @@
 # Customer interview guide (practice)
 
 Length: about 30 minutes.  
-Purpose: learn the last real project, not pitch ScopeFlow.  
+Purpose: learn the last real project, not pitch Handshake.  
 This sprint: I play the customer. You ask. You take notes. You do not sell.
 
 ## Mom Test rules (memorise)
 
 - Ask about **their last project**, not our idea.
 - Ask about the **past**, not “would you use this?”
-- Do not mention ScopeFlow unless they ask what we are building. Then: “a school project about how agencies go from agreed work to invoices.” Stop selling.
+- Do not mention Handshake unless they ask what we are building. Then: “a school project about how agencies go from agreed work to invoices.” Stop selling.
 - Compliments are noise. Specific stories are gold.
 - If they speak in general (“we always struggle with clients”), ask: “Tell me the last time.”
 
 ## Do not ask
 
 - Would you use a tool that puts agreement and invoices in one workflow?
-- Do you like the idea of ScopeFlow?
+- Do you like the idea of Handshake?
 - How much would you pay for all-in-one?
 - Don’t you lose money when scope changes?
 
@@ -52,7 +52,7 @@ Pick **one recent project** from proposal (or first chat) to the last invoice or
 
 - “On that project, did it cost you time, unpaid work, or a discount? Roughly how much, even a range.”
 - “What do you already pay for (accountant, HoneyBook, spreadsheet time)?”
-- Not: “Will you buy ScopeFlow?”
+- Not: “Will you buy Handshake?”
 
 ## Wrap (3 min)
 

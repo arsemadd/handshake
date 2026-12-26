@@ -1,4 +1,4 @@
-﻿# PRD — Invoices + payments (Day 13)
+# PRD — Invoices + payments (Day 13)
 
 **Status:** Locked 2026-12-17 (`D-020`)  
 **Owner:** Founding PM  
@@ -6,7 +6,7 @@
 ## Buyer words
 
 - **Invoiced** = billed amount recorded  
-- **Paid** = received amount recorded (outside ScopeFlow bank)  
+- **Paid** = received amount recorded (outside Handshake bank)  
 - **Outstanding** = invoiced − paid  
 - **Overdue** = unpaid remainder past due date  
 

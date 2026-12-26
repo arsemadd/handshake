@@ -53,7 +53,7 @@ Client → scope → extra work → approve → delivery → invoice → find ev
 
 ## Differentiation hypothesis (`assumption`)
 
-ScopeFlow focuses on the **commercial history of client work** (request → in/out of agreement → approve charge → done → evidence for billing), not replacing PM or accounting. Especially for small agencies/studios where informal asks bypass review. Complement LeHisab. HoneyBook already covers parts of this — the remaining gap must be proven (esp. informal chat → priced change → invoice evidence).
+Handshake focuses on the **commercial history of client work** (request → in/out of agreement → approve charge → done → evidence for billing), not replacing PM or accounting. Especially for small agencies/studios where informal asks bypass review. Complement LeHisab. HoneyBook already covers parts of this — the remaining gap must be proven (esp. informal chat → priced change → invoice evidence).
 
 ## Decisions (PM)
 

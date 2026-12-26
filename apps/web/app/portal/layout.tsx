@@ -11,10 +11,10 @@ const PortalLayout = ({ children }: PortalLayoutProps) => {
         <div className="mx-auto flex w-full max-w-4xl items-center justify-between gap-3 px-4 py-3 md:px-6">
           <Link href="/portal" className="flex items-center gap-2.5">
             <span className="flex h-8 w-8 items-center justify-center rounded-[10px] bg-sf-shell text-[11px] font-semibold text-sf-accent">
-              SC
+              HS
             </span>
             <span className="text-[14px] font-semibold text-sf-text">
-              ScopeFlow Client
+              Handshake Client
             </span>
           </Link>
           <div className="flex items-center gap-3 text-[13px]">

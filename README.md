@@ -1,8 +1,8 @@
-# ScopeFlow — company HQ
+# Handshake — company HQ
 
 Temporary product name. Category: B2B SaaS for professional-services operations and receivables visibility.
 
-**GitHub:** [arsemadd/scopeflow](https://github.com/arsemadd/scopeflow) (new private repo, same account as Daymark).
+**GitHub:** [arsemadd/handshake](https://github.com/arsemadd/handshake) (new private repo, same account as Onward).
 
 **You are the founding Product Manager.** This folder is the company, not a study notebook.
 
@@ -11,7 +11,7 @@ Temporary product name. Category: B2B SaaS for professional-services operations 
 Paste this into chat:
 
 ```text
-We are running the ScopeFlow founding PM sprint.
+We are running the Handshake founding PM sprint.
 Current sprint day: Day __.
 Review the 30-day plan and the previous day's status.
 Act as the relevant simulated team members for today's assignment.
@@ -28,7 +28,7 @@ At the end, update the progress tracker and tell me the next physical action.
 | Working calendar | `sprint/CALENDAR.md` — follow this |
 | Out of scope | `sprint/SCOPE.md` |
 | Tools | `sprint/TOOLS.md` |
-| Long original plan | `scopeflow_30_day_founding_pm_ai_pm_plan.md` — background only |
+| Long original plan | `handshake_30_day_founding_pm_ai_pm_plan.md` — background only |
 | Progress | `sprint/PROGRESS.md` |
 | Skill scorecard | `sprint/SKILL_SCORECARD.md` |
 | Decisions | `company/DECISION_LOG.md` |
@@ -51,4 +51,4 @@ At the end, update the progress tracker and tell me the next physical action.
 
 ## Product thesis (hypothesis, not fact)
 
-Small project-based service firms lose money and time because approved scope, changes, delivery, invoicing, and payments live in different places. ScopeFlow should connect that evidence trail. It should not replace accounting or e-invoicing software.
+Small project-based service firms lose money and time because approved scope, changes, delivery, invoicing, and payments live in different places. Handshake should connect that evidence trail. It should not replace accounting or e-invoicing software.

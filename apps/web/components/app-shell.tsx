@@ -33,14 +33,14 @@ export const AppShell = ({
           <Link
             href="/app"
             className="flex items-center gap-3 rounded-[14px] px-2 py-2 transition-colors duration-150 hover:bg-sf-surface-muted"
-            aria-label="ScopeFlow home"
+            aria-label="Handshake home"
           >
             <span className="flex h-9 w-9 items-center justify-center rounded-[12px] bg-sf-shell text-[12px] font-semibold text-sf-accent">
-              SC
+              HS
             </span>
             <div className="min-w-0">
               <span className="block truncate text-[15px] font-semibold text-sf-text">
-                ScopeFlow
+                Handshake
               </span>
               <span className="block text-[11.5px] text-sf-text-soft">
                 Scope, changes, approvals
@@ -88,9 +88,9 @@ export const AppShell = ({
               <Link
                 href="/app"
                 className="rounded-full border border-sf-border bg-white px-3 py-1.5 text-[13px] font-semibold text-sf-text md:hidden"
-                aria-label="ScopeFlow"
+                aria-label="Handshake"
               >
-                ScopeFlow
+                Handshake
               </Link>
               <div className="hidden sm:block">
                 <p className="text-[11px] font-medium uppercase tracking-[0.14em] text-sf-text-soft">
