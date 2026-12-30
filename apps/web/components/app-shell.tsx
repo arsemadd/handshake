@@ -27,7 +27,7 @@ export const AppShell = ({
     <div className="min-h-full bg-sf-canvas">
       <div className="flex min-h-screen">
         <aside
-          className="sticky top-0 hidden h-screen w-[248px] shrink-0 flex-col border-r border-sf-border bg-sf-surface px-3 py-4 md:flex"
+          className="sticky top-0 hidden h-screen w-[248px] shrink-0 flex-col border-r border-sf-border bg-sf-surface px-3 py-4 md:flex print:hidden"
           aria-label="Primary"
         >
           <Link
@@ -83,7 +83,7 @@ export const AppShell = ({
         </aside>
 
         <div className="flex min-w-0 flex-1 flex-col">
-          <header className="sticky top-0 z-10 flex min-h-[64px] items-center justify-between gap-3 border-b border-sf-border bg-sf-surface/95 px-4 backdrop-blur md:px-6">
+          <header className="sticky top-0 z-10 flex min-h-[64px] items-center justify-between gap-3 border-b border-sf-border bg-sf-surface/95 px-4 backdrop-blur md:px-6 print:hidden">
             <div className="flex min-w-0 items-center gap-3">
               <Link
                 href="/app"
@@ -113,8 +113,10 @@ export const AppShell = ({
             </div>
           </header>
 
-          <ShellNav items={navItems} variant="mobile" />
-          <div className="sf-page flex-1 px-4 py-5 md:px-6 md:py-6">{children}</div>
+          <div className="print:hidden">
+            <ShellNav items={navItems} variant="mobile" />
+          </div>
+          <div className="sf-page flex-1 px-4 py-5 md:px-6 md:py-6 print:p-0">{children}</div>
         </div>
       </div>
     </div>

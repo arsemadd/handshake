@@ -208,7 +208,12 @@ export const InvoicesDirectory = ({
                   className="border-t border-sf-border transition-colors duration-150 hover:bg-sf-canvas/60"
                 >
                   <td className="px-4 py-3 text-[14px] font-medium text-sf-text">
-                    {invoice.invoice_number}
+                    <Link
+                      href={`/app/org/${organizationId}/invoices/${invoice.id}`}
+                      className="sf-link"
+                    >
+                      {invoice.invoice_number}
+                    </Link>
                   </td>
                   <td className="px-4 py-3 text-[13.5px]">
                     <Link

@@ -262,6 +262,7 @@ const ProjectDetailPage = async ({ params }: PageProps) => {
           { id: "files", label: "Files" },
           { id: "milestones", label: "Milestones" },
           { id: "invoices", label: "Invoices" },
+          { id: "time", label: "Time" },
           { id: "change-requests", label: "Changes" },
           { id: "details", label: "Details" },
           { id: "portal", label: "Portal link" },
@@ -432,6 +433,22 @@ const ProjectDetailPage = async ({ params }: PageProps) => {
                 }))}
               />
             )}
+          </section>
+
+          <section
+            id="time"
+            className="sf-card scroll-mt-24 px-5 py-5 md:px-6"
+          >
+            <h2 className="text-[16px] font-semibold text-sf-text">Time & rate</h2>
+            <p className="mt-1 mb-4 text-[13px] text-sf-text-muted">
+              Log hours, keep a running total, and generate the monthly invoice from Finance.
+            </p>
+            <Link
+              href={`/app/org/${orgId}/invoices?project=${projectId}`}
+              className="sf-btn sf-btn-primary"
+            >
+              Open finance for this workspace
+            </Link>
           </section>
 
           <section

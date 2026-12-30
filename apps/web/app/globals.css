@@ -78,6 +78,17 @@ body {
   color: var(--sf-text);
 }
 
+@media print {
+  @page {
+    size: A4;
+    margin: 12mm;
+  }
+
+  body {
+    background: #fff;
+  }
+}
+
 @layer components {
 .sf-card {
   background: var(--sf-surface);

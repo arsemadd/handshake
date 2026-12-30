@@ -25,7 +25,7 @@ const OrgLayout = async ({ children, params }: LayoutProps) => {
         { href: base, label: "Overview", exact: true, icon: "overview" },
         { href: `${base}/clients`, label: "Clients", icon: "clients" },
         { href: `${base}/projects`, label: "Projects", icon: "projects" },
-        { href: `${base}/invoices`, label: "Invoices", icon: "invoices" },
+        { href: `${base}/invoices`, label: "Finance", icon: "invoices" },
         { href: "/app", label: "Workspaces", exact: true, icon: "workspaces" },
       ]}
     >

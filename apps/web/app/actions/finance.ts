@@ -131,6 +131,12 @@ export const voidInvoiceRecord = async (formData: FormData) => {
 
   if (updateError) return { error: updateError.message }
 
+  await supabase
+    .from("time_entries")
+    .update({ invoice_id: null })
+    .eq("invoice_id", invoiceId)
+    .eq("organization_id", orgId)
+
   revalidateFinance(orgId, projectId)
   return { error: null }
 }
